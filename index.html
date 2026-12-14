@@ -9,12 +9,14 @@
 :root{
   --bg:#f4f5fb;--sf:#ffffff;--sf2:#eceefa;--tx:#14172e;--mut:#646a8a;
   --ac:#5b47e0;--ac-soft:rgba(91,71,224,.12);--ac2:#ff7a59;
-  --bd:#dfe2f2;--dg:#d63a52;--ok:#15803d;--sh:0 6px 24px rgba(25,28,70,.06)
+  --bd:#dfe2f2;--dg:#d63a52;--ok:#15803d;--ok-bg:rgba(21,128,61,.13);
+  --alt:#c2410c;--alt-bg:rgba(234,88,12,.14);--sh:0 6px 24px rgba(25,28,70,.06)
 }
 :root[data-theme=dark]{
   --bg:#0d0f1c;--sf:#16192c;--sf2:#1f233b;--tx:#eef0ff;--mut:#949bc0;
   --ac:#8b7bff;--ac-soft:rgba(139,123,255,.16);--ac2:#ff8f70;
-  --bd:#292e4d;--dg:#ff6b82;--ok:#4ade80;--sh:0 8px 28px rgba(0,0,0,.4)
+  --bd:#292e4d;--dg:#ff6b82;--ok:#4ade80;--ok-bg:rgba(74,222,128,.16);
+  --alt:#fb923c;--alt-bg:rgba(251,146,60,.18);--sh:0 8px 28px rgba(0,0,0,.4)
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -121,16 +123,19 @@ dialog.lyric-stage:not([open]){display:none}
 
 /* Cards de Música na Escala */
 .song-card{padding:12px 14px}
-.song-top{display:flex;align-items:center;gap:10px;justify-content:space-between}
-.song-idx{width:28px;height:28px;border-radius:9px;background:var(--ac-soft);color:var(--ac);font-weight:700;display:grid;place-items:center;flex:none;font-size:.85rem}
+.song-top{display:flex;align-items:flex-start;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.song-head{display:flex;align-items:flex-start;gap:10px;flex:1;min-width:190px}
+.song-idx{width:28px;height:28px;border-radius:9px;background:var(--ac-soft);color:var(--ac);font-weight:700;display:grid;place-items:center;flex:none;font-size:.85rem;margin-top:1px}
 .song-info{flex:1;min-width:0}
-.song-info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.song-info .mut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-info b{display:block;word-break:break-word;line-height:1.35}
+.song-info .mut{word-break:break-word}
+.song-tons{display:inline-flex;align-items:center;gap:6px;background:var(--ok-bg);color:var(--ok);padding:5px 10px;border-radius:9px;font-size:.82rem;font-weight:700;flex:none;max-width:100%}
+.song-tons.alt{background:var(--alt-bg);color:var(--alt)}
+.song-tons.col{flex-direction:column;align-items:flex-start;gap:4px}
+.tomref-link{background:none;color:var(--ac);font-size:.78rem;font-weight:600;padding:2px 0;text-align:left;justify-content:flex-start;max-width:100%;white-space:normal;line-height:1.25}
+.tom-edit{background:none;font-weight:700;padding:0;font-size:.83rem;color:inherit;gap:5px}
+.song-obs{margin-top:8px;background:var(--sf2);border-left:3px solid var(--ac);padding:7px 10px;border-radius:8px;font-size:.83rem;color:var(--tx);white-space:pre-wrap;word-break:break-word}
 .song-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--bd);flex-wrap:wrap}
-.song-tons{display:inline-flex;align-items:center;gap:6px;background:var(--sf2);padding:3px 9px;border-radius:9px;font-size:.82rem}
-.song-tons.col{flex-direction:column;align-items:flex-end;gap:0;padding:4px 10px}
-.tomref-link{background:none;color:var(--ac);font-size:.76rem;font-weight:600;padding:4px 0}
-.tom-edit{background:none;font-weight:700;padding:3px 0;font-size:.84rem;color:var(--tx);gap:5px}
 .song-singer{color:var(--ac);font-weight:600}
 .sel-cantor,.pick-item select{width:auto;max-width:170px;min-height:34px;padding:4px 8px;font-size:.82rem}
 .pick-item{flex-wrap:wrap}
@@ -159,7 +164,8 @@ dialog.lyric-stage:not([open]){display:none}
 .mp-artist{color:var(--mut);font-size:.92rem;font-weight:500}
 .mp-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .mp-pill{background:var(--sf);border:1px solid var(--bd);padding:4px 11px;border-radius:99px;font-size:.8rem;font-weight:600;display:inline-flex;align-items:center;gap:5px}
-.mp-pill.ac{background:var(--ac);color:#fff;border-color:var(--ac)}
+.mp-pill.ok{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.mp-pill.alt{background:var(--alt-bg);color:var(--alt);border-color:transparent}
 .mp-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px}
 .mp-obs{background:var(--sf2);border-left:3px solid var(--ac);padding:10px 12px;border-radius:10px;font-size:.88rem;white-space:pre-wrap}
 .mp-main-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -197,6 +203,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block;ba
   .ev-hero h1{font-size:1.28rem}
   .ev-actions .btn{flex:1;min-width:130px}
   .mp-main-actions{grid-template-columns:1fr}
+  .song-tons.col{display:flex;flex:1 1 100%;width:100%;max-width:100%;margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -382,7 +389,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Tom: considera 'original' quando vazio ou igual ao tom original */
 const tomMudou=m=>{const a=String(m.tomEv||'').trim().toLowerCase(),b=String(m.tomOrig||m.tom||'').trim().toLowerCase();return !!a&&a!==b};
-const tomTxt=m=>tomMudou(m)?'TOM: '+String(m.tomEv).trim():'Tom original';
+const tomTxt=m=>tomMudou(m)?'Usar tom: '+String(m.tomEv).trim():'Tom original';
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dt=s=>new Date(s+'T00:00');
 const dlong=s=>s?dt(s).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}):'';
@@ -503,11 +510,14 @@ function vEvDet(e){
   const songs=e.musicas.map((m,i)=>{
     const base=m.ref?D.musicas.find(x=>x.id===m.ref):null;
     const temLetra=!!(m.letra||(base&&base.letra));
+    const obs=m.obs||(base&&base.obs)||'';
     const cant=cantorName(m);
+    const mudou=tomMudou(m);
+    const temRef=!!(mudou&&m.tomRef);
     const selCant=A?`<span onclick="event.stopPropagation()"><select class="sel-cantor" data-c="cantorEv" data-i="${i}" aria-label="Cantor principal"><option value="">🎤 Cantor principal…</option>${evSingerOpts(e,m).map(([id,n])=>`<option value="${esc(id)}" ${id===m.cantorId?'selected':''}>${esc(n)}</option>`).join('')}</select></span>`:'';
     return`<div class="card click song-card" data-a="openSongEv" data-i="${i}">
       <div class="song-top">
-        <div class="row" style="flex:1;min-width:0;flex-wrap:nowrap">
+        <div class="song-head">
           <span class="song-idx">${i+1}</span>
           <div class="song-info">
             <b>${esc(m.nome)}</b>
@@ -515,11 +525,12 @@ function vEvDet(e){
             ${(!A&&cant)?`<div class="mut song-singer">🎤 ${esc(cant)}</div>`:''}
           </div>
         </div>
-        <div class="song-tons col" onclick="if(!event.target.closest('button'))event.stopPropagation()">
-          ${A?`<button type="button" class="tom-edit" data-a="editTom" data-i="${i}" title="Alterar tom">${tomMudou(m)?'Tom: '+esc(m.tomEv):'Tom original'} ✏️</button>`:(tomMudou(m)?`<b>Tom: ${esc(m.tomEv)}</b>`:`<b>Tom original</b>`)}
-          ${(tomMudou(m)&&m.tomRef)?`<button type="button" class="tomref-link" data-a="openTomRef" data-i="${i}">▶ Ver música no tom de referência</button>`:''}
+        <div class="song-tons ${mudou?'alt':''} ${temRef?'col':''}" onclick="if(!event.target.closest('button'))event.stopPropagation()">
+          ${A?`<button type="button" class="tom-edit" data-a="editTom" data-i="${i}" title="Alterar tom">${esc(tomTxt(m))} ✏️</button>`:`<span>${esc(tomTxt(m))}</span>`}
+          ${temRef?`<button type="button" class="tomref-link" data-a="openTomRef" data-i="${i}">▶ Ver música no tom de referência</button>`:''}
         </div>
       </div>
+      ${obs?`<div class="song-obs"><b>Obs.:</b> ${esc(obs)}</div>`:''}
       <div class="song-bar" onclick="if(!event.target.closest('[data-a]'))event.stopPropagation()">
         <div class="row">
           ${temLetra?`<button class="btn sm lyric" data-a="openLyricEv" data-i="${i}">📄 Letra</button>`:''}
@@ -625,7 +636,7 @@ function vRep(){
     <div class="cr">
       <div style="flex:1;min-width:180px">
         <b>${esc(m.nome)}</b>
-        <div class="mut">${esc(m.artista||'Artista não informado')} · Tom original${m.tom?': <b>'+esc(m.tom)+'</b>':''}${cantorName(m)?' · 🎤 '+esc(cantorName(m)):''}</div>
+        <div class="mut">${esc(m.artista||'Artista não informado')}${cantorName(m)?' · 🎤 '+esc(cantorName(m)):''}</div>
         ${m.obs?`<div class="mut" style="font-size:.82rem">${esc(m.obs)}</div>`:''}
       </div>
       <div class="row" onclick="if(!event.target.closest('[data-a]'))event.stopPropagation()">
@@ -704,7 +715,6 @@ function vCfg(){
 
 /* ===== Popup Exclusivo de Letra em Tela Cheia com Navegação (Anterior / Próxima música do evento) ===== */
 function openLyricStage(opts){
-  // opts pode ser { evIdx } (quando aberto de um evento) ou { title, subtitle, letra } (quando aberto do repertório)
   const m=$('#lyricModal');
   const ev=opts.evIdx!=null?getEv():null;
 
@@ -784,12 +794,12 @@ function showSongPopup(opts){
   const y=ytId(data.link);
   const letra=data.letra||(baseMus&&baseMus.letra)||'';
   const obs=data.obs||(baseMus&&baseMus.obs)||'';
-  const tomAtual=evSong?(evSong.tomEv||evSong.tomOrig||'—'):(data.tom||'—');
   const A=S.admin;
   const m=$('#modal');
   m.className='wide';
 
   const hasTwoPrimary=!!(letra&&data.link);
+  const mudou=evSong&&tomMudou(evSong);
 
   m.innerHTML=`<div class="mp-wrap">
     <div class="mp-hero">
@@ -797,8 +807,7 @@ function showSongPopup(opts){
         <h3 class="mp-title">${esc(data.nome)}</h3>
         <div class="mp-artist">${esc(data.artista||'Artista não informado')}</div>
         <div class="mp-pills">
-          ${evSong&&tomMudou(evSong)?`<span class="mp-pill ac">🎵 TOM: ${esc(evSong.tomEv)}</span>`:''}
-          <span class="mp-pill">🎼 Tom original${(data.tomOrig||data.tom)?': '+esc(data.tomOrig||data.tom):''}</span>
+          ${evSong?(mudou?`<span class="mp-pill alt">🎵 ${esc(tomTxt(evSong))}</span>`:`<span class="mp-pill ok">🎼 Tom original</span>`):''}
           ${cantorName(evSong||data)?`<span class="mp-pill">🎤 ${esc(cantorName(evSong||data))}</span>`:''}
         </div>
       </div>
@@ -808,7 +817,7 @@ function showSongPopup(opts){
     <div class="mp-body">
       ${obs?`<div class="mp-obs"><b>Observações:</b> ${esc(obs)}</div>`:''}
 
-      ${(evSong&&tomMudou(evSong)&&evSong.tomRef)?`<button type="button" class="btn lyric" data-a="openTomRef" data-i="${opts.evIdx}">▶ Música no tom de referência (${esc(evSong.tomEv)})</button>`:''}
+      ${(mudou&&evSong.tomRef)?`<button type="button" class="btn lyric" data-a="openTomRef" data-i="${opts.evIdx}">▶ Música no tom de referência (${esc(evSong.tomEv)})</button>`:''}
 
       ${(letra||data.link)?`<div class="mp-main-actions ${hasTwoPrimary?'':'single'}">
         ${letra?`<button class="btn lyric" id="btnOpenLyricPop">📄 Abrir letra em tela cheia</button>`:''}
@@ -863,16 +872,22 @@ function showSongPopup(opts){
           {k:'nome',l:'Nome da música',r:1},
           {k:'artista',l:'Artista'},
           {k:'link',l:'Link do YouTube'},
-          {k:'tomOrig',l:'Tom original'},
-          {k:'tomEv',l:'Tom na escala'},
+          {k:'tomEv',l:'Tom na escala (deixe vazio para Tom original)',p:'Ex.: A, Bb, F#m'},
           {k:'tomRef',l:'Link do YouTube do tom de referência (opcional)'},
           {k:'cantorId',l:'Cantor principal',t:'select',o:[['','Não definido'],...evSingerOpts(ev,evSong)]},
           {k:'obs',l:'Observações',t:'area',rows:2},
           {k:'letra',l:'Letra da música',t:'area',rows:8,p:'Cole a letra completa aqui...'}
-        ],{...data,tomOrig:data.tomOrig||data.tom||'',cantorId:evSong.cantorId||'',tomRef:evSong.tomRef||''},o=>{
+        ],{...data,tomEv:tomMudou(evSong)?evSong.tomEv:'',cantorId:evSong.cantorId||'',tomRef:evSong.tomRef||''},o=>{
           fixCantor(o,ev);
-          Object.assign(evSong,{nome:o.nome,artista:o.artista,link:o.link,tomOrig:o.tomOrig,tomEv:o.tomEv||o.tomOrig,tomRef:o.tomRef,cantorId:o.cantorId,cantor:o.cantor,obs:o.obs,letra:o.letra});
-          if(baseMus)Object.assign(baseMus,{nome:o.nome,artista:o.artista,link:o.link,tom:o.tomOrig,obs:o.obs,letra:o.letra});
+          const novoTom=o.tomEv.trim();
+          const mudouAgora=!!novoTom&&novoTom.toLowerCase()!==String(evSong.tomOrig||'').trim().toLowerCase();
+          Object.assign(evSong,{
+            nome:o.nome,artista:o.artista,link:o.link,
+            tomEv:mudouAgora?novoTom:(evSong.tomOrig||''),
+            tomRef:mudouAgora?o.tomRef:'',
+            cantorId:o.cantorId,cantor:o.cantor,obs:o.obs,letra:o.letra
+          });
+          if(baseMus)Object.assign(baseMus,{nome:o.nome,artista:o.artista,link:o.link,obs:o.obs,letra:o.letra});
           save();render();showSongPopup(opts);return false;
         },'Salvar alterações',true);
       }else if(baseMus){
@@ -880,7 +895,6 @@ function showSongPopup(opts){
           {k:'nome',l:'Nome da música',r:1},
           {k:'artista',l:'Artista'},
           {k:'link',l:'Link do YouTube'},
-          {k:'tom',l:'Tom original',p:'Ex.: G'},
           {k:'cantorId',l:'Cantor principal',t:'select',o:singerOptsAll(baseMus)},
           {k:'obs',l:'Observações',t:'area',rows:2},
           {k:'letra',l:'Letra da música',t:'area',rows:8,p:'Cole a letra completa aqui...'}
@@ -906,9 +920,8 @@ function showSongPopup(opts){
   m.showModal();
 }
 
-/* ===== Modal de Adição por Função (Filtra SOMENTE os integrantes cadastrados naquela função) ===== */
+/* ===== Modal de Adição por Função ===== */
 function openAddByRoleModal(targetEscala,roleKey,onDone){
-  // roleKey: 'voc' (Cantores), 'toca' (Instrumentistas), 'son' (Sonoplastia)
   const titulos={voc:'Adicionar Cantor(a)',toca:'Adicionar Músico',son:'Adicionar Sonoplasta'};
   const elegiveis=D.integrantes.filter(x=>{
     if(x.ativo===false)return false;
@@ -932,7 +945,6 @@ function openAddByRoleModal(targetEscala,roleKey,onDone){
   const m=$('#modal');m.className='';
 
   if(roleKey!=='toca'){
-    // Para Cantor(a) ou Sonoplasta: lista direta dos cadastrados naquela função
     m.innerHTML=`<div class="box">
       <div class="cr" style="margin-bottom:12px">
         <h3 style="margin:0">${titulos[roleKey]}</h3>
@@ -964,7 +976,6 @@ function openAddByRoleModal(targetEscala,roleKey,onDone){
     return;
   }
 
-  // Para Músico: lista os músicos cadastrados e mostra APENAS os instrumentos cadastrados para aquele músico
   m.innerHTML=`<div class="box">
     <div class="cr" style="margin-bottom:12px">
       <h3 style="margin:0">${titulos.toca}</h3>
@@ -1110,7 +1121,7 @@ function openAddRepModal(){
       return`<div class="pick-item ${jaAdicionada?'added':''}">
         <div style="flex:1">
           <b>${esc(x.nome)}</b>
-          <div class="mut">${esc(x.artista||'Artista não informado')} · Tom original${x.tom?': <b>'+esc(x.tom)+'</b>':''}</div>
+          <div class="mut">${esc(x.artista||'Artista não informado')}</div>
         </div>
         ${jaAdicionada
           ?'<span class="tag">✓ Já na escala</span>'
@@ -1128,7 +1139,7 @@ function openAddRepModal(){
         const selC=$('#pickContainer').querySelector(`[data-pcant="${mus.id}"]`);
         e.musicas.push(fixCantor({
           id:uid(),ref:mus.id,nome:mus.nome,artista:mus.artista,
-          link:mus.link,tomOrig:mus.tom,tomEv:mus.tom,tomRef:'',obs:mus.obs||'',letra:mus.letra||'',
+          link:mus.link,tomOrig:mus.tom||'',tomEv:mus.tom||'',tomRef:'',obs:mus.obs||'',letra:mus.letra||'',
           cantorId:selC?selC.value:''
         },e));
         save();render();renderPick();
@@ -1164,7 +1175,7 @@ function openTomForm(i){
     <p class="mut" style="margin-bottom:12px">${esc(ms.nome)}</p>
     <form id="fTom">
       <div class="inst-grid" style="margin-top:0">
-        <button type="button" class="chip ${mode==='orig'?'on':''}" data-tmode="orig">Tom original${ms.tomOrig?': '+esc(ms.tomOrig):''}</button>
+        <button type="button" class="chip ${mode==='orig'?'on':''}" data-tmode="orig">Tom original</button>
         <button type="button" class="chip ${mode==='alt'?'on':''}" data-tmode="alt">Alterar tom</button>
       </div>
       <div id="tomAlt" style="${mode==='alt'?'':'display:none'}">
@@ -1207,7 +1218,7 @@ function showTomRef(i){
       <div style="min-width:0;flex:1">
         <h3 class="mp-title">${esc(ms.nome)}</h3>
         <div class="mp-artist">Música no tom de referência</div>
-        <div class="mp-pills"><span class="mp-pill ac">🎵 TOM: ${esc(ms.tomEv)}</span></div>
+        <div class="mp-pills"><span class="mp-pill alt">🎵 ${esc(tomTxt(ms))}</span></div>
       </div>
       <button type="button" class="ib" data-a="close" title="Fechar">✕</button>
     </div>
@@ -1247,7 +1258,6 @@ const musF=()=>[
   {k:'nome',l:'Nome da música',r:1},
   {k:'artista',l:'Artista'},
   {k:'link',l:'Link do YouTube'},
-  {k:'tom',l:'Tom original',p:'Ex.: G'},
   {k:'cantorId',l:'Cantor principal',t:'select',o:singerOptsAll()},
   {k:'obs',l:'Observações',t:'area',rows:2},
   {k:'letra',l:'Letra da música',t:'area',rows:7,p:'Cole aqui a letra completa da música...'}
@@ -1271,17 +1281,18 @@ const A={
     {k:'nome',l:'Nome da música',r:1},
     {k:'artista',l:'Artista'},
     {k:'link',l:'Link do YouTube'},
-    {k:'tomOrig',l:'Tom original'},
-    {k:'tomEv',l:'Tom na escala'},
+    {k:'tomEv',l:'Tom na escala (deixe vazio para Tom original)',p:'Ex.: A, Bb, F#m'},
     {k:'tomRef',l:'Link do YouTube do tom de referência (opcional)'},
     {k:'cantorId',l:'Cantor principal',t:'select',o:[['','Não definido'],...evSingerOpts(getEv(),null)]},
+    {k:'obs',l:'Observações',t:'area',rows:2},
     {k:'letra',l:'Letra da música',t:'area',rows:6,p:'Cole aqui a letra (opcional)...'}
   ],{},o=>{
     const e=getEv();
     if(e.musicas.some(s=>s.nome.trim().toLowerCase()===o.nome.trim().toLowerCase())){
       toast('Já existe uma música com este nome neste evento');return false;
     }
-    e.musicas.push({id:uid(),ref:null,...fixCantor(o,e),tomEv:o.tomEv||o.tomOrig});save();render();
+    const novoTom=o.tomEv.trim();
+    e.musicas.push({id:uid(),ref:null,...fixCantor(o,e),tomOrig:'',tomEv:novoTom,tomRef:novoTom?o.tomRef:''});save();render();
   },'Adicionar',true),
   openSongEv:i=>showSongPopup({evIdx:+i}),
   openMus:i=>showSongPopup({musId:i}),
@@ -1445,8 +1456,30 @@ function makePdf(e){
     d.text('Nenhuma música definida.',M+2,y+3);y+=9;
   }else{
     e.musicas.forEach((m,i)=>{
-      const cantPdf=cantorName(m),refPdf=tomMudou(m)&&m.tomRef;
-      const h=Math.max(cantPdf?18.5:14,refPdf?17:0);pg(h+3);
+      const base=m.ref?D.musicas.find(x=>x.id===m.ref):null;
+      const obsPdf=m.obs||(base&&base.obs)||'';
+      const cantPdf=cantorName(m);
+      const mudouPdf=tomMudou(m);
+      const refPdf=mudouPdf&&m.tomRef;
+
+      const tomPdf=tomTxt(m);
+      d.setFont('helvetica','bold');d.setFontSize(8.5);
+      const bw=Math.max(26,d.getTextWidth(tomPdf)+7);
+      const textMaxW=W-2*M-bw-16;
+
+      d.setFont('helvetica','bold');d.setFontSize(10);
+      const nomeLines=d.splitTextToSize(m.nome,textMaxW);
+      const nomeH=nomeLines.length*4.4;
+
+      const obsLines=obsPdf?d.splitTextToSize('Obs.: '+obsPdf,W-2*M-6):[];
+      const obsH=obsLines.length?(obsLines.length*3.8+3.5):0;
+
+      let topH=3+nomeH+4.5;
+      if(cantPdf)topH+=4.5;
+      const rightH=refPdf?16.5:11.5;
+      const h=Math.max(topH,rightH)+obsH+2;
+      pg(h+3);
+
       d.setFillColor(252,252,255);d.setDrawColor(225,228,244);d.setLineWidth(0.3);
       d.roundedRect(M,y,W-2*M,h,2,2,'FD');
 
@@ -1454,36 +1487,64 @@ function makePdf(e){
       d.setTextColor(255);d.setFont('helvetica','bold');d.setFontSize(9);
       d.text(String(i+1),M+5.75,y+7.4,{align:'center'});
 
-      d.setFont('helvetica','bold');d.setFontSize(10.5);
-      const nomePdf=d.splitTextToSize(m.nome,W-2*M-36)[0];
+      d.setFont('helvetica','bold');d.setFontSize(10);
       if(m.link){
         d.setTextColor(37,99,235);
-        d.textWithLink(nomePdf,M+11,y+6.8,{url:m.link});
-        const tw=d.getTextWidth(nomePdf);
-        d.setDrawColor(37,99,235);d.setLineWidth(0.25);d.line(M+11,y+7.6,M+11+tw,y+7.6);
+        nomeLines.forEach((ln,li)=>{
+          const ly=y+6.6+li*4.4;
+          d.textWithLink(ln,M+11,ly,{url:m.link});
+          const tw=d.getTextWidth(ln);
+          d.setDrawColor(37,99,235);d.setLineWidth(0.25);d.line(M+11,ly+0.8,M+11+tw,ly+0.8);
+        });
         d.setDrawColor(225,228,244);d.setLineWidth(0.3);
       }else{
         d.setTextColor(22,25,46);
-        d.text(nomePdf,M+11,y+6.8);
+        d.text(nomeLines,M+11,y+6.6);
       }
 
+      let curY=y+6.6+(nomeLines.length-1)*4.4+4.5;
       d.setTextColor(100,106,138);d.setFont('helvetica','normal');d.setFontSize(8.5);
-      d.text(d.splitTextToSize(m.artista||'Artista não informado',W-2*M-36)[0],M+11,y+11.3);
-      if(cantPdf){d.setTextColor(91,71,224);d.setFont('helvetica','bold');d.setFontSize(8.5);d.text(d.splitTextToSize('Cantor(a): '+cantPdf,refPdf?55:W-2*M-36)[0],M+11,y+15.8)}
+      d.text(d.splitTextToSize(m.artista||'Artista não informado',textMaxW)[0],M+11,curY);
 
-      const tomPdf=tomMudou(m)?'TOM: '+String(m.tomEv).trim():'Tom original';
-      d.setFont('helvetica','bold');d.setFontSize(9);
-      const bw=Math.max(24,d.getTextWidth(tomPdf)+7);
-      d.setFillColor(236,238,250);d.roundedRect(W-M-bw-2.5,y+2.5,bw,8,1.5,1.5,'F');
-      d.setTextColor(91,71,224);
-      d.text(tomPdf,W-M-2.5-bw/2,y+7.7,{align:'center'});
+      if(cantPdf){
+        curY+=4.5;
+        d.setTextColor(91,71,224);d.setFont('helvetica','bold');d.setFontSize(8.5);
+        d.text(d.splitTextToSize('Cantor(a): '+cantPdf,refPdf?Math.min(textMaxW,55):textMaxW)[0],M+11,curY);
+      }
+
+      /* Badge de Tom: Verde para original, Laranja para alterado */
+      if(mudouPdf){
+        d.setFillColor(255,237,213);d.setTextColor(194,65,12);
+      }else{
+        d.setFillColor(220,252,231);d.setTextColor(21,128,61);
+      }
+      d.roundedRect(W-M-bw-2.5,y+2.5,bw,7.5,1.5,1.5,'F');
+      d.setFont('helvetica','bold');d.setFontSize(8.5);
+      d.text(tomPdf,W-M-2.5-bw/2,y+7.4,{align:'center'});
+
       if(refPdf){
         const lt='Abrir no tom de referência';d.setFont('helvetica','bold');d.setFontSize(7.5);
-        const lw=d.getTextWidth(lt),lx=W-M-2.5-lw;
-        d.setTextColor(37,99,235);d.textWithLink(lt,lx,y+15.8,{url:m.tomRef});
-        d.setDrawColor(37,99,235);d.setLineWidth(0.2);d.line(lx,y+16.5,lx+lw,y+16.5);
+        const lw=d.getTextWidth(lt),lx=W-M-2.5-lw,ry=y+14.2;
+        d.setTextColor(37,99,235);d.textWithLink(lt,lx,ry,{url:m.tomRef});
+        d.setDrawColor(37,99,235);d.setLineWidth(0.2);d.line(lx,ry+0.7,lx+lw,ry+0.7);
         d.setDrawColor(225,228,244);d.setLineWidth(0.3);
       }
+
+      if(obsLines.length){
+        const obsY=y+h-obsH+1;
+        if(mudouPdf){
+          d.setFillColor(255,237,213);
+          d.setTextColor(194,65,12);
+        }else{
+          d.setFillColor(220,252,231);
+          d.setTextColor(21,128,61);
+        }
+        d.roundedRect(M+2.5,obsY-1,W-2*M-5,obsH-1.5,1.2,1.2,'F');
+        d.setFont('helvetica','normal');
+        d.setFontSize(8);
+        d.text(obsLines,M+4.5,obsY+2.5);
+      }      
+
       y+=h+2.5;
     });
   }
