@@ -1422,28 +1422,33 @@ function makePdf(e){
   let y=0;
   const pg=h=>{if(y+h>H-12){d.addPage([W,H]);y=12}};
 
-  d.setFillColor(91,71,224);d.rect(0,0,W,36,'F');
-  d.setTextColor(225,222,255);d.setFont('helvetica','bold');d.setFontSize(8.5);
-  d.text(D.cfg.nome.toUpperCase(),M,10);
-  d.setTextColor(255);d.setFontSize(16);
-  d.text(d.splitTextToSize(e.nome,W-2*M)[0],M,20);
-  d.setFont('helvetica','normal');d.setFontSize(9.5);
-  d.text(`${e.tipo} • ${dlong(e.data)}`,M,27.5);
-  d.text(`Horário: ${e.hora||'--:--'}`,M,32.5);
+  const dataBr = e.data ? e.data.split('-').reverse().join('/') : '';
+  const horaBr = e.hora || '--:--';
+  const nomeEvLines = d.splitTextToSize(e.nome, W - 2 * M);
+  const headH = 18 + (nomeEvLines.length * 4.5);
 
-  y=42;
-  if(e.desc){
-    const lines=d.splitTextToSize(e.desc,W-2*M-6);
-    const bh=lines.length*4.6+6;
-    d.setFillColor(244,245,251);d.setDrawColor(220,224,242);
-    d.roundedRect(M,y,W-2*M,bh,2,2,'FD');
-    d.setTextColor(65,70,95);d.setFontSize(9);
-    d.text(lines,M+3,y+5);
-    y+=bh+5;
-  }
+  d.setFillColor(91, 71, 224);
+  d.rect(0, 0, W, headH, 'F');
+
+  d.setTextColor(225, 222, 255);
+  d.setFont('helvetica', 'bold');
+  d.setFontSize(8);
+  d.text(D.cfg.nome.toUpperCase(), M, 7.5);
+
+  d.setTextColor(255);
+  d.setFont('helvetica', 'bold');
+  d.setFontSize(12.5);
+  d.text(nomeEvLines, M, 13.5);
+
+  const metaY = 13.5 + (nomeEvLines.length * 4.5) + 0.5;
+  d.setFont('helvetica', 'normal');
+  d.setFontSize(9);
+  d.text(`${dataBr} as ${horaBr}`, M, metaY);
+
+  y = headH + 2.5;
 
   const sec=t=>{
-    y+=3;pg(14);
+    y += 0.5; pg(14);
     d.setFillColor(236,238,250);d.roundedRect(M,y,W-2*M,8,1.5,1.5,'F');
     d.setTextColor(91,71,224);d.setFont('helvetica','bold');d.setFontSize(10.5);
     d.text(t,M+3.5,y+5.5);
@@ -1589,6 +1594,18 @@ function makePdf(e){
   renderGroup('CANTORES',cantores,false);
   renderGroup('INSTRUMENTISTAS',musicos,true);
   renderGroup('SONOPLASTIA',sonoplastas,false);
+  if(e.desc){
+    const obsEvLines=d.splitTextToSize('Obs.: '+e.desc,W-2*M-5);
+    const bh=obsEvLines.length*4.2+5;
+    y+=2;pg(bh+4);
+    d.setFillColor(255,237,213);
+    d.setTextColor(194,65,12);
+    d.roundedRect(M,y,W-2*M,bh,1.5,1.5,'F');
+    d.setFont('helvetica','normal');
+    d.setFontSize(8.5);
+    d.text(obsEvLines,M+2.5,y+3.8);
+    y+=bh+3;
+  }
 
   const pages=d.getNumberOfPages();
   for(let i=1;i<=pages;i++){
