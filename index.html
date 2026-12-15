@@ -19,6 +19,38 @@
   --alt:#fb923c;--alt-bg:rgba(251,146,60,.18);--sh:0 8px 28px rgba(0,0,0,.4)
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+/* Barras de rolagem adaptadas ao tema */
+:root{
+  color-scheme:light;
+  scrollbar-color:var(--bd) var(--bg);
+  scrollbar-width:thin;
+}
+
+:root[data-theme=dark]{
+  color-scheme:dark;
+  scrollbar-color:var(--bd) var(--bg);
+}
+
+::-webkit-scrollbar{
+  width:10px;
+  height:10px;
+}
+
+::-webkit-scrollbar-track{
+  background:var(--bg);
+}
+
+::-webkit-scrollbar-thumb{
+  background:var(--bd);
+  border-radius:10px;
+  border:2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background:var(--mut);
+}
+
 html,body{margin:0;padding:0}
 body{font:15px/1.5 Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden}
 h1,h2,h3,.brand{font-family:Sora,Inter,sans-serif;margin:0}
@@ -82,11 +114,44 @@ label.chk input{width:20px;height:20px;margin:0;min-height:auto;accent-color:var
 .inst-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;margin-bottom:12px}
 
 /* Dialog / Modais */
-dialog{border:0;border-radius:22px;background:var(--sf);color:var(--tx);padding:0;width:min(500px,95vw);max-height:92vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,.5)}
-dialog.wide{width:min(640px,95vw)}
+dialog{
+  border:0;
+  border-radius:22px;
+  background:var(--sf);
+  color:var(--tx);
+  padding:0;
+  width:min(500px,94vw);
+  max-height:88dvh;
+  margin:auto;
+  inset:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 24px 64px rgba(0,0,0,.5);
+}
+dialog:not([open]){display:none}
+dialog.wide{width:min(640px,94vw)}
 dialog::backdrop{background:rgba(10,12,28,.65);backdrop-filter:blur(4px)}
-.box{padding:20px}
+
+.box{
+  padding:20px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  flex:1;
+  min-height:0;
+}
 .box h3{margin-bottom:14px;font-size:1.18rem}
+
+#f .row.end, #fInt .row.end, #fTom .row.end, #fAddMusico .row.end{
+  position:sticky;
+  bottom:-20px;
+  background:var(--sf);
+  padding:12px 0 16px;
+  margin:14px 0 -20px;
+  border-top:1px solid var(--bd);
+  z-index:2;
+}
 
 /* Popup Exclusivo da Letra (Tela Cheia com Navegação entre Músicas) */
 dialog.lyric-stage{
@@ -390,6 +455,31 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 /* Tom: considera 'original' quando vazio ou igual ao tom original */
 const tomMudou=m=>{const a=String(m.tomEv||'').trim().toLowerCase(),b=String(m.tomOrig||m.tom||'').trim().toLowerCase();return !!a&&a!==b};
 const tomTxt=m=>tomMudou(m)?'Usar tom: '+String(m.tomEv).trim():'Tom original';
+
+// Busca os dados atuais da música no repertório.
+// Mantém separados os dados específicos da escala, como cantor e tom personalizado.
+function musicaDaEscala(m){
+  if(!m || !m.ref)return m;
+
+  const base=D.musicas.find(x=>x.id===m.ref);
+  if(!base)return m;
+
+  const tomPersonalizado=tomMudou(m);
+
+  return {
+    ...m,
+    nome:base.nome,
+    artista:base.artista,
+    link:base.link,
+    obs:base.obs||'',
+    letra:base.letra||'',
+    tom:base.tom||'',
+    tomOrig:base.tom||'',
+    tomEv:tomPersonalizado?m.tomEv:(base.tom||''),
+    tomRef:tomPersonalizado?(m.tomRef||''):''
+  };
+}
+
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dt=s=>new Date(s+'T00:00');
 const dlong=s=>s?dt(s).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}):'';
@@ -508,25 +598,25 @@ function vEscalas(){
 function vEvDet(e){
   const A=S.admin;
   const songs=e.musicas.map((m,i)=>{
-    const base=m.ref?D.musicas.find(x=>x.id===m.ref):null;
-    const temLetra=!!(m.letra||(base&&base.letra));
-    const obs=m.obs||(base&&base.obs)||'';
-    const cant=cantorName(m);
-    const mudou=tomMudou(m);
-    const temRef=!!(mudou&&m.tomRef);
+  const atual=musicaDaEscala(m);
+  const temLetra=!!atual.letra;
+  const obs=atual.obs||'';
+  const cant=cantorName(m);
+  const mudou=tomMudou(atual);
+  const temRef=!!(mudou&&atual.tomRef);
     const selCant=A?`<span onclick="event.stopPropagation()"><select class="sel-cantor" data-c="cantorEv" data-i="${i}" aria-label="Cantor principal"><option value="">🎤 Cantor principal…</option>${evSingerOpts(e,m).map(([id,n])=>`<option value="${esc(id)}" ${id===m.cantorId?'selected':''}>${esc(n)}</option>`).join('')}</select></span>`:'';
     return`<div class="card click song-card" data-a="openSongEv" data-i="${i}">
       <div class="song-top">
         <div class="song-head">
           <span class="song-idx">${i+1}</span>
           <div class="song-info">
-            <b>${esc(m.nome)}</b>
-            <div class="mut">${esc(m.artista||'Artista não informado')}</div>
+            <b>${esc(atual.nome)}</b>
+            <div class="mut">${esc(atual.artista||'Artista não informado')}</div>
             ${(!A&&cant)?`<div class="mut song-singer">🎤 ${esc(cant)}</div>`:''}
           </div>
         </div>
         <div class="song-tons ${mudou?'alt':''} ${temRef?'col':''}" onclick="if(!event.target.closest('button'))event.stopPropagation()">
-          ${A?`<button type="button" class="tom-edit" data-a="editTom" data-i="${i}" title="Alterar tom">${esc(tomTxt(m))} ✏️</button>`:`<span>${esc(tomTxt(m))}</span>`}
+          ${A?`<button type="button" class="tom-edit" data-a="editTom" data-i="${i}" title="Alterar tom">${esc(tomTxt(atual))} ✏️</button>`:`<span>${esc(tomTxt(atual))}</span>`}
           ${temRef?`<button type="button" class="tomref-link" data-a="openTomRef" data-i="${i}">▶ Ver música no tom de referência</button>`:''}
         </div>
       </div>
@@ -549,6 +639,7 @@ function vEvDet(e){
   const cantores=e.escala.map((s,idx)=>({...s,idx})).filter(s=>s.voc);
   const musicos=e.escala.map((s,idx)=>({...s,idx})).filter(s=>s.toca||(s.inst&&s.inst.length>0));
   const sonoplastas=e.escala.map((s,idx)=>({...s,idx})).filter(s=>s.son);
+  const projetistas=e.escala.map((s,idx)=>({...s,idx})).filter(s=>s.proj);
 
   const renderLinha=(s,roleKey)=>{
     const instTxt=(s.inst&&s.inst.length)?s.inst.join(', '):'Instrumento não definido';
@@ -582,6 +673,13 @@ function vEvDet(e){
         ${A?'<button class="btn sm" data-a="addRoleMem" data-r="son">+ Sonoplasta</button>':''}
       </div>
       ${sonoplastas.length?`<div class="team-list">${sonoplastas.map(s=>renderLinha(s,'son')).join('')}</div>`:'<div class="mut">Nenhum sonoplasta escalado.</div>'}
+    </div>
+    <div class="team-group">
+      <div class="team-group-hd">
+        <h3>📽️ Projeção <span class="tag">${projetistas.length}</span></h3>
+        ${A?'<button class="btn sm" data-a="addRoleMem" data-r="proj">+ Projeção</button>':''}
+      </div>
+      ${projetistas.length?`<div class="team-list">${projetistas.map(s=>renderLinha(s,'proj')).join('')}</div>`:'<div class="mut">Nenhum integrante da projeção escalado.</div>'}
     </div>
   </div>`;
 
@@ -639,10 +737,6 @@ function vRep(){
         <div class="mut">${esc(m.artista||'Artista não informado')}${cantorName(m)?' · 🎤 '+esc(cantorName(m)):''}</div>
         ${m.obs?`<div class="mut" style="font-size:.82rem">${esc(m.obs)}</div>`:''}
       </div>
-      <div class="row" onclick="if(!event.target.closest('[data-a]'))event.stopPropagation()">
-        ${m.letra?`<button class="btn sm lyric" data-a="openLyricMus" data-i="${m.id}">📄 Letra</button>`:''}
-        ${m.link?`<a class="ib yt" href="${esc(m.link)}" target="_blank" rel="noopener" title="Abrir no YouTube">▶</a>`:''}
-      </div>
     </div>
   </div>`).join(''):`<div class="empty">${D.musicas.length?'Nenhuma música encontrada para esta pesquisa.':'Nenhuma música cadastrada.'}</div>`);
 }
@@ -653,7 +747,8 @@ function vInt(){
     const funcoes=[
       x.canta?'Cantor(a)':'',
       x.toca?'Músico'+(x.inst&&x.inst.length?' ('+x.inst.join(', ')+')':''):'',
-      x.sonoplasta?'Sonoplasta':''
+      x.sonoplasta?'Sonoplasta':'',
+      x.projecao?'Projeção':''
     ].filter(Boolean).join(' · ')||'Sem função definida';
     return`<div class="card" style="${x.ativo===false?'opacity:.55':''}">
       <div class="cr">
@@ -676,7 +771,7 @@ function vCfg(){
   const tipos=D.tiposEv.length?D.tiposEv.map(t=>`<div class="card"><div class="cr"><div><b>${esc(t.nome)}</b><div class="mut">${t.dia===''?'Sem dia fixo':DIAS[+t.dia]}${t.hora?' às '+esc(t.hora):''}</div></div><div class="row"><button class="btn sm ghost" data-a="edTipo" data-i="${t.id}">Editar</button><button class="btn sm danger" data-a="delTipo" data-i="${t.id}">Excluir</button></div></div></div>`).join(''):'<div class="empty">Nenhum evento cadastrado.</div>';
   const insts=D.instrumentos.length?`<div class="card"><div class="row">${D.instrumentos.map((inst,idx)=>`<span class="tag" style="padding:5px 12px;font-size:.85rem">${esc(inst)} <button type="button" data-a="delInst" data-i="${idx}" style="background:none;color:var(--dg);font-weight:700;padding:0 0 0 4px" title="Remover">✕</button></span>`).join('')}</div></div>`:'<div class="empty">Nenhum instrumento cadastrado.</div>';
   const grupos=D.grupos.length?D.grupos.map(g=>{
-    const resumo=g.escala.map(s=>`${s.nome} (${[s.voc?'Voz':'',s.toca?(s.inst&&s.inst.length?s.inst.join('/'):'Músico'):'',s.son?'Som':''].filter(Boolean).join(', ')})`).join(' · ');
+    const resumo=g.escala.map(s=>`${s.nome} (${[s.voc?'Voz':'',s.toca?(s.inst&&s.inst.length?s.inst.join('/'):'Músico'):'',s.son?'Som':'',s.proj?'Projeção':''].filter(Boolean).join(', ')})`).join(' · ');
     return`<div class="card"><div class="cr"><div><b>${esc(g.nome)}</b><div class="mut">${esc(resumo||'Sem integrantes')}</div></div><div class="row"><button class="btn sm ghost" data-a="edGrupo" data-i="${g.id}">Editar</button><button class="btn sm danger" data-a="delGrupoCfg" data-i="${g.id}">Excluir</button></div></div></div>`;
   }).join(''):'<div class="empty">Nenhum grupo cadastrado.</div>';
 
@@ -725,10 +820,10 @@ function openLyricStage(opts){
       const idx=opts.evIdx;
       const song=ev.musicas[idx];
       if(!song)return;
-      const base=song.ref?D.musicas.find(x=>x.id===song.ref):null;
-      title=`${idx+1}. ${song.nome}`;
-      subtitle=song.artista||'';
-      letra=song.letra||(base&&base.letra)||'Nenhuma letra cadastrada para esta música.';
+      const atual=musicaDaEscala(song);
+      title=`${idx+1}. ${atual.nome}`;
+      subtitle=atual.artista||'';
+      letra=atual.letra||'Nenhuma letra cadastrada para esta música.';
 
       const prevDisabled=idx<=0?'disabled':'';
       const nextDisabled=idx>=ev.musicas.length-1?'disabled':'';
@@ -788,7 +883,7 @@ function showSongPopup(opts){
   const ev=opts.evIdx!=null?getEv():null;
   const evSong=ev?ev.musicas[opts.evIdx]:null;
   const baseMus=opts.musId?D.musicas.find(x=>x.id===opts.musId):(evSong&&evSong.ref?D.musicas.find(x=>x.id===evSong.ref):null);
-  const data=evSong?{...baseMus,...evSong}:baseMus;
+  const data=evSong?musicaDaEscala(evSong):baseMus;
   if(!data)return;
 
   const y=ytId(data.link);
@@ -922,7 +1017,7 @@ function showSongPopup(opts){
 
 /* ===== Modal de Adição por Função ===== */
 function openAddByRoleModal(targetEscala,roleKey,onDone){
-  const titulos={voc:'Adicionar Cantor(a)',toca:'Adicionar Músico',son:'Adicionar Sonoplasta'};
+  const titulos={voc:'Adicionar Cantor(a)',toca:'Adicionar Músico',son:'Adicionar Sonoplasta',proj:'Adicionar Projeção'};
   const elegiveis=D.integrantes.filter(x=>{
     if(x.ativo===false)return false;
     const jaNaFuncao=targetEscala.some(s=>s.mid===x.id&&s[roleKey]);
@@ -930,6 +1025,7 @@ function openAddByRoleModal(targetEscala,roleKey,onDone){
     if(roleKey==='voc')return!!x.canta;
     if(roleKey==='toca')return!!x.toca;
     if(roleKey==='son')return!!x.sonoplasta;
+    if(roleKey==='proj')return!!x.projecao;
     return false;
   });
 
@@ -937,7 +1033,8 @@ function openAddByRoleModal(targetEscala,roleKey,onDone){
     const msgEmpty={
       voc:'Nenhum cantor(a) disponível para adicionar.',
       toca:'Nenhum músico disponível para adicionar.',
-      son:'Nenhum sonoplasta disponível para adicionar.'
+      son:'Nenhum sonoplasta disponível para adicionar.',
+      proj:'Nenhum integrante da projeção disponível para adicionar.'
     }[roleKey];
     return toast(msgEmpty);
   }
@@ -964,7 +1061,7 @@ function openAddByRoleModal(targetEscala,roleKey,onDone){
         if(!mem)return;
         let reg=targetEscala.find(s=>s.mid===mem.id);
         if(!reg){
-          reg={mid:mem.id,nome:mem.nome,voc:false,toca:false,son:false,inst:[]};
+          reg={mid:mem.id,nome:mem.nome,voc:false,toca:false,son:false,proj:false,inst:[]};
           targetEscala.push(reg);
         }
         reg[roleKey]=true;
@@ -1021,7 +1118,7 @@ function openAddByRoleModal(targetEscala,roleKey,onDone){
     }
     let reg=targetEscala.find(s=>s.mid===mem.id);
     if(!reg){
-      reg={mid:mem.id,nome:mem.nome,voc:false,toca:false,son:false,inst:[]};
+      reg={mid:mem.id,nome:mem.nome,voc:false,toca:false,son:false,proj:false,inst:[]};
       targetEscala.push(reg);
     }
     reg.toca=true;
@@ -1043,6 +1140,7 @@ function openGrupoForm(grupoId){
     const cantores=tempEscala.map((s,idx)=>({...s,idx})).filter(s=>s.voc);
     const musicos=tempEscala.map((s,idx)=>({...s,idx})).filter(s=>s.toca||(s.inst&&s.inst.length>0));
     const sonoplastas=tempEscala.map((s,idx)=>({...s,idx})).filter(s=>s.son);
+    const projetistas=tempEscala.map((s,idx)=>({...s,idx})).filter(s=>s.proj);
 
     const renderSub=(titulo,lista,roleKey,showInst)=>`
       <div style="background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:8px">
@@ -1063,6 +1161,7 @@ function openGrupoForm(grupoId){
       ${renderSub('🎤 Cantores',cantores,'voc',false)}
       ${renderSub('🎸 Instrumentistas',musicos,'toca',true)}
       ${renderSub('🎚️ Sonoplastia',sonoplastas,'son',false)}
+      ${renderSub('📽️ Projeção',projetistas,'proj',false)}
       <div class="row end" style="margin-top:14px">
         <button type="button" class="btn ghost" data-a="close">Cancelar</button>
         <button type="button" class="btn" id="btnSaveGrupoCfg">Salvar grupo</button>
@@ -1083,7 +1182,7 @@ function openGrupoForm(grupoId){
         const item=tempEscala[idx];
         item[r]=false;
         if(r==='toca')item.inst=[];
-        if(!item.voc&&!item.toca&&!item.son)tempEscala.splice(idx,1);
+        if(!item.voc&&!item.toca&&!item.son&&!item.proj)tempEscala.splice(idx,1);
         renderDialog();
       };
     });
@@ -1311,7 +1410,7 @@ const A={
     if(!item)return;
     item[r]=false;
     if(r==='toca')item.inst=[];
-    if(!item.voc&&!item.toca&&!item.son)e.escala.splice(idx,1);
+    if(!item.voc&&!item.toca&&!item.son&&!item.proj)e.escala.splice(idx,1);
     save();render();
   },
   saveGrupo:()=>{const e=getEv();if(!e.escala.length)return toast('Escale alguém antes de salvar o grupo');
@@ -1359,6 +1458,7 @@ function intForm(v,id){
         <label class="chk"><input type="checkbox" name="canta" ${cur.canta?'checked':''}>Cantor(a)</label>
         <label class="chk"><input type="checkbox" name="toca" id="chkToca" ${cur.toca?'checked':''}>Músico</label>
         <label class="chk"><input type="checkbox" name="sonoplasta" ${cur.sonoplasta?'checked':''}>Sonoplasta</label>
+        <label class="chk"><input type="checkbox" name="projecao" ${cur.projecao?'checked':''}>Projeção</label>
       </div>
       <div id="boxInst" style="${cur.toca?'':'display:none'};margin-bottom:14px">
         <div style="font-weight:500;font-size:.88rem">Instrumentos vinculados</div>
@@ -1383,6 +1483,7 @@ function intForm(v,id){
       canta:f.elements.canta.checked,
       toca,
       sonoplasta:f.elements.sonoplasta.checked,
+      projecao:f.elements.projecao.checked,
       ativo:f.elements.ativo.checked,
       inst:toca?selInst:[]
     };
@@ -1461,19 +1562,19 @@ function makePdf(e){
     d.text('Nenhuma música definida.',M+2,y+3);y+=9;
   }else{
     e.musicas.forEach((m,i)=>{
-      const base=m.ref?D.musicas.find(x=>x.id===m.ref):null;
-      const obsPdf=m.obs||(base&&base.obs)||'';
+      const atual=musicaDaEscala(m);
+      const obsPdf=atual.obs||'';
       const cantPdf=cantorName(m);
-      const mudouPdf=tomMudou(m);
-      const refPdf=mudouPdf&&m.tomRef;
+      const mudouPdf=tomMudou(atual);
+      const refPdf=mudouPdf&&atual.tomRef;
+      const tomPdf=tomTxt(atual);
 
-      const tomPdf=tomTxt(m);
       d.setFont('helvetica','bold');d.setFontSize(8.5);
       const bw=Math.max(26,d.getTextWidth(tomPdf)+7);
       const textMaxW=W-2*M-bw-16;
 
       d.setFont('helvetica','bold');d.setFontSize(10);
-      const nomeLines=d.splitTextToSize(m.nome,textMaxW);
+      const nomeLines=d.splitTextToSize(atual.nome,textMaxW);
       const nomeH=nomeLines.length*4.4;
 
       const obsLines=obsPdf?d.splitTextToSize('Obs.: '+obsPdf,W-2*M-6):[];
@@ -1493,11 +1594,11 @@ function makePdf(e){
       d.text(String(i+1),M+5.75,y+7.4,{align:'center'});
 
       d.setFont('helvetica','bold');d.setFontSize(10);
-      if(m.link){
+      if(atual.link){
         d.setTextColor(37,99,235);
         nomeLines.forEach((ln,li)=>{
           const ly=y+6.6+li*4.4;
-          d.textWithLink(ln,M+11,ly,{url:m.link});
+          d.textWithLink(ln,M+11,ly,{url:atual.link});
           const tw=d.getTextWidth(ln);
           d.setDrawColor(37,99,235);d.setLineWidth(0.25);d.line(M+11,ly+0.8,M+11+tw,ly+0.8);
         });
@@ -1509,7 +1610,7 @@ function makePdf(e){
 
       let curY=y+6.6+(nomeLines.length-1)*4.4+4.5;
       d.setTextColor(100,106,138);d.setFont('helvetica','normal');d.setFontSize(8.5);
-      d.text(d.splitTextToSize(m.artista||'Artista não informado',textMaxW)[0],M+11,curY);
+      d.text(d.splitTextToSize(atual.artista||'Artista não informado',textMaxW)[0],M+11,curY);
 
       if(cantPdf){
         curY+=4.5;
@@ -1530,7 +1631,7 @@ function makePdf(e){
       if(refPdf){
         const lt='Abrir no tom de referência';d.setFont('helvetica','bold');d.setFontSize(7.5);
         const lw=d.getTextWidth(lt),lx=W-M-2.5-lw,ry=y+14.2;
-        d.setTextColor(37,99,235);d.textWithLink(lt,lx,ry,{url:m.tomRef});
+        d.setTextColor(37,99,235);d.textWithLink(lt,lx,ry,{url:atual.tomRef});
         d.setDrawColor(37,99,235);d.setLineWidth(0.2);d.line(lx,ry+0.7,lx+lw,ry+0.7);
         d.setDrawColor(225,228,244);d.setLineWidth(0.3);
       }
@@ -1558,6 +1659,7 @@ function makePdf(e){
   const cantores=e.escala.filter(s=>s.voc);
   const musicos=e.escala.filter(s=>s.toca||(s.inst&&s.inst.length>0));
   const sonoplastas=e.escala.filter(s=>s.son);
+  const projetistas=e.escala.filter(s=>s.proj);
 
   const renderGroup=(titulo,lista,showInst)=>{
     pg(16);
@@ -1594,6 +1696,7 @@ function makePdf(e){
   renderGroup('CANTORES',cantores,false);
   renderGroup('INSTRUMENTISTAS',musicos,true);
   renderGroup('SONOPLASTIA',sonoplastas,false);
+  renderGroup('PROJEÇÃO',projetistas,false);
   if(e.desc){
     const obsEvLines=d.splitTextToSize('Obs.: '+e.desc,W-2*M-5);
     const bh=obsEvLines.length*4.2+5;
