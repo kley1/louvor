@@ -850,22 +850,25 @@ function vEvDet(e){
 }
 
 /* Aba Repertório */
+const historicoMusica=id=>D.eventos.filter(e=>(e.musicas||[]).some(x=>x.ref===id))
+  .sort((a,b)=>(b.data||'').localeCompare(a.data||''));
 function vRep(){
   const q=S.q.toLowerCase();
-  const l=D.musicas.filter(m=>(m.nome+' '+(m.artista||'')+' '+(m.letra||'')).toLowerCase().includes(q)).sort((a,b)=>a.nome.localeCompare(b.nome));
+  const l=D.musicas.filter(m=>(m.nome+' '+(m.artista||'')+' '+(m.letra||'')).toLowerCase().includes(q)).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR',{sensitivity:'base'}));
   return`<div class="hd">
     <h1>Repertório <span class="mut" style="font-size:.95rem;font-weight:400">(${D.musicas.length})</span></h1>
     ${S.admin?'<button class="btn" data-a="newMus">+ Nova música</button>':''}
   </div>
   <label><input type="search" placeholder="🔍 Pesquisar por nome, artista ou trecho da letra..." value="${esc(S.q)}" data-c="q"></label>`+
-  (l.length?l.map(m=>`<div class="card click" data-a="openMus" data-i="${m.id}">
+  (l.length?l.map(m=>{const vezes=historicoMusica(m.id).length;return`<div class="card click" data-a="openMus" data-i="${m.id}">
     <div class="cr">
-      <div style="flex:1;min-width:180px">
+      <div style="flex:1;min-width:0">
         <b>${esc(m.nome)}</b>
         <div class="mut">${esc(m.artista||'Artista não informado')}</div>
       </div>
+      <span class="tag" title="Vezes em escalas">🎤 ${vezes}x</span>
     </div>
-  </div>`).join(''):`<div class="empty">${D.musicas.length?'Nenhuma música encontrada para esta pesquisa.':'Nenhuma música cadastrada.'}</div>`);
+  </div>`}).join(''):`<div class="empty">${D.musicas.length?'Nenhuma música encontrada para esta pesquisa.':'Nenhuma música cadastrada.'}</div>`);
 }
 
 function vInt(){
@@ -901,6 +904,7 @@ function vInt(){
 }
 
 /* Ajustes: Instrumentos, Grupos Salvos, Eventos Cadastrados, Backup e Acesso */
+const assinatura=`<div style="text-align:center;color:var(--mut);font-size:.78rem;padding:22px 0 4px">Desenvolvido por <b>Kleyton Pimentel</b></div>`;
 function secPersonalizacao(){
   const a=aparencia(),cor=a.cor||'verde',modo=document.documentElement.dataset.theme;
   return`<section class="cfg-sec" style="margin-top:0">
@@ -918,7 +922,7 @@ function secPersonalizacao(){
   </section>`;
 }
 function vCfg(){
-  if(!S.admin)return`${mobHeader()}<div class="hd"><h1>Ajustes</h1></div>${secPersonalizacao()}`;
+  if(!S.admin)return`${mobHeader()}<div class="hd"><h1>Ajustes</h1></div>${secPersonalizacao()}${assinatura}`;
   const tipos=D.tiposEv.length?D.tiposEv.map(t=>`<div class="card"><div class="cr"><div><b>${esc(t.nome)}</b><div class="mut">${t.dia===''?'Sem dia fixo':DIAS[+t.dia]}${t.hora?' às '+esc(t.hora):''}</div></div><div class="row"><button class="btn sm ghost" data-a="edTipo" data-i="${t.id}">Editar</button><button class="btn sm danger" data-a="delTipo" data-i="${t.id}">Excluir</button></div></div></div>`).join(''):'<div class="empty">Nenhum evento cadastrado.</div>';
   const insts=D.instrumentos.length?`<div class="card"><div class="row">${D.instrumentos.map((inst,idx)=>`<span class="tag" style="padding:5px 12px;font-size:.85rem">${esc(inst)} <button type="button" data-a="delInst" data-i="${idx}" style="background:none;color:var(--dg);font-weight:700;padding:0 0 0 4px" title="Remover">✕</button></span>`).join('')}</div></div>`:'<div class="empty">Nenhum instrumento cadastrado.</div>';
   const grupos=D.grupos.length?D.grupos.map(g=>{
@@ -957,7 +961,7 @@ function vCfg(){
   <section class="cfg-sec">
     <div class="sh"><h2>⛪ Ministério e acesso</h2></div>
     <div class="card"><form id="cf"><label>Nome do ministério<input name="nome" value="${esc(D.cfg.nome)}" required></label><p class="mut" style="margin-bottom:12px">O e-mail e a senha do administrador são gerenciados no painel do Supabase (Authentication → Users).</p><button class="btn">Salvar configurações</button></form></div>
-  </section>`;
+  </section>${assinatura}`;
 }
 
 /* ===== Popup Exclusivo de Letra em Tela Cheia com Navegação (Anterior / Próxima música do evento) ===== */
@@ -1083,6 +1087,11 @@ const hasTwoPrimary=!!(letra&&data.link);
         </div>
       </div>`:''}
 
+      ${baseMus?`<div>
+        <button type="button" class="btn ghost" id="btnHistorico" style="width:100%;justify-content:center">🕘 Histórico — cantada ${historicoMusica(baseMus.id).length}x</button>
+        <div id="historicoMusica" style="display:none;margin-top:8px"></div>
+      </div>`:''}
+
       ${A?`<div class="mp-adm-bar">
         <button class="btn sm ghost" id="btnEditPop">✏️ Editar dados</button>
         <button class="btn sm danger" id="btnDelPop">🗑️ Excluir</button>
@@ -1097,6 +1106,21 @@ const hasTwoPrimary=!!(letra&&data.link);
   </div>`;
 
   m.onclose=()=>{const ifr=$('#popIframe');if(ifr)ifr.src=''};
+  const btnHist=$('#btnHistorico');
+  if(btnHist)btnHist.onclick=()=>{
+    const box=$('#historicoMusica');
+    if(box.style.display!=='none'){box.style.display='none';return}
+    const hist=historicoMusica(baseMus.id);
+    box.innerHTML=hist.length?hist.map(e=>`<button type="button" class="pdf-opt" data-hist="${e.id}" style="margin-bottom:6px">
+      <span class="tt"><b>${esc(e.nome)}</b><span>${dlong(e.data)} às ${esc(e.hora||'--:--')}</span></span><span class="chev">›</span></button>`).join('')
+      :'<div class="empty">Esta música ainda não entrou em nenhuma escala.</div>';
+    box.style.display='';
+    box.querySelectorAll('[data-hist]').forEach(b=>b.onclick=async()=>{
+      $('#modal').close();
+      if(!await confirmLeaveEv())return;
+      S.tab='escalas';S.ev=b.dataset.hist;startDraft();render();window.scrollTo(0,0);
+    });
+  };
 
   if(temNav){
     $('#mpPrevBtn').onclick=()=>{if(opts.evIdx>0)showSongPopup({evIdx:opts.evIdx-1})};
