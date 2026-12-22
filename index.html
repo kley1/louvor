@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
 <title>Ministério de Louvor</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f6f4a">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -348,7 +352,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block;ba
 <body>
 <div class="app">
 <aside>
- <div class="brand"><span class="logo">♪</span><span id="brand"></span></div>
+ <div class="brand"><img class="logo" src="logo.png" alt="Logo" onerror="this.outerHTML='<span class=&quot;logo&quot;>♪</span>'"><span id="brand"></span></div>
  <nav id="nav"></nav>
  <div class="side-b"><button class="btn ghost" data-a="auth" id="auth"></button></div>
 </aside>
@@ -669,7 +673,7 @@ async function logout(){if(!await confirmLeaveEv())return;S.admin=false;Cloud.sa
 
 /* ===== Barra mobile discreta ===== */
 function mobHeader(){
-  return`<div class="mob-bar"><span class="brand"><span class="logo" style="width:28px;height:28px;border-radius:8px;font-size:.85rem">♪</span>${esc(D.cfg.nome)}</span><div class="row"><button class="btn sm ghost" data-a="auth">${S.admin?'Sair':'Entrar'}</button></div></div>`;
+  return`<div class="mob-bar"><span class="brand"><img class="logo" src="logo.png" alt="Logo" style="width:28px;height:28px;border-radius:8px;object-fit:cover" onerror="this.outerHTML='<span class=&quot;logo&quot; style=&quot;width:28px;height:28px;border-radius:8px;font-size:.85rem&quot;>♪</span>'">${esc(D.cfg.nome)}</span><div class="row"><button class="btn sm ghost" data-a="auth">${S.admin?'Sair':'Entrar'}</button></div></div>`;
 }
 
 /* ===== Views ===== */
