@@ -200,7 +200,12 @@ dialog.lyric-stage:not([open]){display:none}
 .tomref-link{background:none;color:var(--ac);font-size:.78rem;font-weight:600;padding:2px 0;text-align:left;justify-content:flex-start;max-width:100%;white-space:normal;line-height:1.25}
 .tom-edit{background:none;font-weight:700;padding:0;font-size:.83rem;color:inherit;gap:5px}
 .song-obs{margin-top:8px;background:var(--sf2);border-left:3px solid var(--ac);padding:7px 10px;border-radius:8px;font-size:.83rem;color:var(--tx);white-space:pre-wrap;word-break:break-word}
-.song-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--bd);flex-wrap:wrap}
+.song-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--bd);flex-wrap:nowrap}
+.song-bar>.row:first-child{flex:1;min-width:0;flex-wrap:nowrap}
+.song-bar>.row:last-child{flex:none;margin-left:auto}
+.song-bar .sel-cantor{max-width:100%}
+.song-bar .btn{white-space:nowrap;flex:none}
+.song-bar .lyric{padding:8px 10px}
 .song-singer{color:var(--ac);font-weight:600}
 .sel-cantor,.pick-item select{width:auto;max-width:170px;min-height:34px;padding:4px 8px;font-size:.82rem}
 .pick-item{flex-wrap:wrap}
@@ -294,6 +299,50 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block;ba
   .song-tons.col{display:flex;flex:1 1 100%;width:100%;max-width:100%;margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+/* ===== Temas de cor (personalização por aparelho) ===== */
+:root[data-cor=verde]{--bg:#f3f6f1;--sf2:#e3ede2;--tx:#16241b;--mut:#5d6f62;--ac:#1f6f4a;--ac-soft:rgba(31,111,74,.12);--ac2:#c65d3b;--bd:#d8e2d4}
+:root[data-cor=verde][data-theme=dark]{--bg:#0c130e;--sf:#15211a;--sf2:#1d2d23;--tx:#ecf3ec;--mut:#93a695;--ac:#4cc38a;--ac-soft:rgba(76,195,138,.16);--ac2:#e08a63;--bd:#26382c}
+.tema-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tema-card{display:flex;align-items:center;gap:11px;text-align:left;background:var(--sf);border:2px solid var(--bd);border-radius:14px;padding:12px;cursor:pointer;font:inherit;color:inherit;width:100%}
+.tema-card.on{border-color:var(--ac)}
+.tema-card b{display:block;line-height:1.25}
+.tema-card span{color:var(--mut);font-size:.8rem}
+.tema-dots{display:flex;flex:0 0 auto}
+.tema-dots i{width:22px;height:22px;border-radius:50%;border:2px solid var(--sf);display:block}
+.tema-dots i+i{margin-left:-8px}
+.modo-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cfg-sec{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-top:16px;box-shadow:var(--sh)}
+.cfg-sec .sh{border-bottom:1px solid var(--bd);padding-bottom:12px;margin-bottom:14px}
+.cfg-sec .sh h2{font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.cfg-sec .card{box-shadow:none}
+
+/* ===== Ordem de culto ===== */
+.ordem-lista{display:flex;flex-direction:column;gap:8px}
+.ordem-item{display:flex;gap:11px;align-items:center;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:11px 13px}
+.ordem-num{flex:0 0 auto;width:28px;height:28px;border-radius:9px;background:var(--ac,#5b47e0);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem;margin-top:1px}
+.ordem-info{flex:1;min-width:0}
+.ordem-momento{font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.ordem-momento .sep{color:var(--mut);font-weight:400}
+.ordem-momento .conteudo{font-weight:500}
+.ordem-conteudo{line-height:1.3;overflow-wrap:anywhere}
+.ordem-resp{color:var(--mut);font-size:.85rem;line-height:1.3;overflow-wrap:anywhere}
+.ordem-acoes{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.ordem-acoes .ib{width:32px;height:32px;padding:0}
+.ordem-botoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.ordem-botoes .btn{width:100%;justify-content:center}
+.ordem-botoes .full{grid-column:1/-1}
+#ordem-obs{width:100%;box-sizing:border-box}
+.pdf-opts{display:flex;flex-direction:column;gap:8px}
+.pdf-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit}
+.pdf-opt:active{transform:scale(.99)}
+.pdf-opt .ic{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:rgba(91,71,224,.12);color:var(--ac,#5b47e0);display:flex;align-items:center;justify-content:center}
+.pdf-opt .tt{flex:1;min-width:0}
+.pdf-opt .tt b{display:block;line-height:1.25}
+.pdf-opt .tt span{display:block;color:var(--mut);font-size:.82rem;line-height:1.3}
+.pdf-opt .chev{color:var(--mut);font-size:1.1rem}
+@media(max-width:560px){#ordem-obs{font-size:16px}}
 </style>
 </head>
 <body>
@@ -301,7 +350,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block;ba
 <aside>
  <div class="brand"><span class="logo">♪</span><span id="brand"></span></div>
  <nav id="nav"></nav>
- <div class="side-b"><button class="btn ghost" data-a="theme">Tema claro / escuro</button><button class="btn ghost" data-a="auth" id="auth"></button></div>
+ <div class="side-b"><button class="btn ghost" data-a="auth" id="auth"></button></div>
 </aside>
 <main>
  <div id="main"></div>
@@ -517,7 +566,9 @@ const dt=s=>new Date(s+'T00:00');
 const dlong=s=>s?dt(s).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}):'';
 const dshort=s=>dt(s).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
 const ytId=u=>{const m=String(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:null};
-let toastT;function toast(t,ms=2300){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),ms)}
+let toastT;function toast(t,ms=2300){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast'}const m=$('#modal');
+  if(m&&m.open){if(e.parentNode!==m)m.appendChild(e)}else if(e.parentNode!==document.body)document.body.appendChild(e);
+  e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),ms)}
 const DIAS=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
 function nextDow(dow){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth(),n.getDate());d.setDate(d.getDate()+((+dow-d.getDay()+7)%7));return iso(d)}
 const evSort=(a,b)=>(a.data+(a.hora||'')).localeCompare(b.data+(b.hora||''));
@@ -538,8 +589,22 @@ const evSingerOpts=(e,cur)=>{
 const fixCantor=(o,e)=>{const id=o.cantorId||'';let n='';if(id){const i=D.integrantes.find(x=>x.id===id)||((e&&e.escala)||[]).find(s=>s.mid===id);n=i?i.nome:''}o.cantor=n;return o};
 
 /* ===== Tema ===== */
-function theme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('louvor_theme',t)}catch(e){}}
-(()=>{let t=null;try{t=localStorage.getItem('louvor_theme')}catch(e){}theme(t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))})();
+const TEMAS_COR=[
+  ['verde','Verde','Verde + terracota (padrão)','#1f6f4a','#c65d3b'],
+  ['lilas','Lilás','Cor original','#5b47e0','#ff7a59']
+];
+function aparencia(){try{return JSON.parse(localStorage.getItem('louvor_aparencia')||'{}')}catch(e){return{}}}
+function aplicarAparencia(){
+  const a=aparencia();
+  document.documentElement.dataset.cor=a.cor||'verde';
+  document.documentElement.dataset.theme=a.modo||'light';
+}
+function salvarAparencia(patch){
+  const a={...aparencia(),...patch};
+  try{localStorage.setItem('louvor_aparencia',JSON.stringify(a))}catch(e){}
+  aplicarAparencia();render();
+}
+aplicarAparencia();
 
 /* ===== Formulário em modal ===== */
 function fld(f,v){
@@ -604,11 +669,11 @@ async function logout(){if(!await confirmLeaveEv())return;S.admin=false;Cloud.sa
 
 /* ===== Barra mobile discreta ===== */
 function mobHeader(){
-  return`<div class="mob-bar"><span class="brand"><span class="logo" style="width:28px;height:28px;border-radius:8px;font-size:.85rem">♪</span>${esc(D.cfg.nome)}</span><div class="row"><button class="ib" data-a="theme" aria-label="Alternar tema">◐</button><button class="btn sm ghost" data-a="auth">${S.admin?'Sair':'Entrar'}</button></div></div>`;
+  return`<div class="mob-bar"><span class="brand"><span class="logo" style="width:28px;height:28px;border-radius:8px;font-size:.85rem">♪</span>${esc(D.cfg.nome)}</span><div class="row"><button class="btn sm ghost" data-a="auth">${S.admin?'Sair':'Entrar'}</button></div></div>`;
 }
 
 /* ===== Views ===== */
-const tabs=()=>[['escalas','📅','Escalas'],['repertorio','🎵','Repertório'],...(S.admin?[['integrantes','👥','Integrantes'],['config','⚙️','Ajustes']]:[])];
+const tabs=()=>[['escalas','📅','Escalas'],['repertorio','🎵','Repertório'],...(S.admin?[['integrantes','👥','Integrantes']]:[]),['config','⚙️','Ajustes']];
 function render(){
   $('#nav').innerHTML=tabs().map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-i="${t[0]}"><span>${t[1]}</span><span>${t[2]}</span></button>`).join('');
   $('#brand').textContent=D.cfg.nome;document.title=D.cfg.nome;
@@ -686,7 +751,7 @@ function vEvDet(e){
       ${obs?`<div class="song-obs"><b>Obs.:</b> ${esc(obs)}</div>`:''}
       <div class="song-bar" onclick="if(!event.target.closest('[data-a]'))event.stopPropagation()">
         <div class="row">
-          ${temLetra?`<button class="btn sm lyric" data-a="openLyricEv" data-i="${i}">📄 Letra</button>`:''}
+          ${temLetra?`<button class="btn sm lyric" data-a="openLyricEv" data-i="${i}" title="Ver letra">📄</button>`:''}
           ${selCant}
         </div>
         ${A?`<div class="row" style="gap:4px">
@@ -761,6 +826,7 @@ function vEvDet(e){
     ${e.desc?`<div class="ev-desc">${esc(e.desc)}</div>`:''}
     <div class="ev-actions">
       <button class="btn" data-a="pdf">📄 Gerar PDF</button>
+      <button class="btn ghost" data-a="ordemCulto">📋 Ordem de culto</button>
       ${A?'<button class="btn ghost" data-a="edEv">✏️ Editar</button><button class="btn danger" data-a="delEv">Excluir</button>':''}
     </div>
   </div>
@@ -835,7 +901,24 @@ function vInt(){
 }
 
 /* Ajustes: Instrumentos, Grupos Salvos, Eventos Cadastrados, Backup e Acesso */
+function secPersonalizacao(){
+  const a=aparencia(),cor=a.cor||'verde',modo=document.documentElement.dataset.theme;
+  return`<section class="cfg-sec" style="margin-top:0">
+    <div class="sh"><h2>🎨 Personalização</h2></div>
+    <p class="mut" style="margin-bottom:10px">A cor e o tema valem só neste aparelho, para você. Ficam salvos ao atualizar a página.</p>
+    <div class="tema-grid">${TEMAS_COR.map(([id,nome,desc,c1,c2])=>`
+      <button class="tema-card ${cor===id?'on':''}" data-a="setCor" data-i="${id}">
+        <span class="tema-dots"><i style="background:${c1}"></i><i style="background:${c2}"></i></span>
+        <span><b>${nome}</b><span>${desc}${cor===id?' · em uso':''}</span></span>
+      </button>`).join('')}</div>
+    <div class="modo-row" style="margin-top:10px">
+      <button class="btn ${modo==='light'?'':'ghost'}" data-a="setModo" data-i="light">☀️ Claro</button>
+      <button class="btn ${modo==='dark'?'':'ghost'}" data-a="setModo" data-i="dark">🌙 Escuro</button>
+    </div>
+  </section>`;
+}
 function vCfg(){
+  if(!S.admin)return`${mobHeader()}<div class="hd"><h1>Ajustes</h1></div>${secPersonalizacao()}`;
   const tipos=D.tiposEv.length?D.tiposEv.map(t=>`<div class="card"><div class="cr"><div><b>${esc(t.nome)}</b><div class="mut">${t.dia===''?'Sem dia fixo':DIAS[+t.dia]}${t.hora?' às '+esc(t.hora):''}</div></div><div class="row"><button class="btn sm ghost" data-a="edTipo" data-i="${t.id}">Editar</button><button class="btn sm danger" data-a="delTipo" data-i="${t.id}">Excluir</button></div></div></div>`).join(''):'<div class="empty">Nenhum evento cadastrado.</div>';
   const insts=D.instrumentos.length?`<div class="card"><div class="row">${D.instrumentos.map((inst,idx)=>`<span class="tag" style="padding:5px 12px;font-size:.85rem">${esc(inst)} <button type="button" data-a="delInst" data-i="${idx}" style="background:none;color:var(--dg);font-weight:700;padding:0 0 0 4px" title="Remover">✕</button></span>`).join('')}</div></div>`:'<div class="empty">Nenhum instrumento cadastrado.</div>';
   const grupos=D.grupos.length?D.grupos.map(g=>{
@@ -844,23 +927,24 @@ function vCfg(){
   }).join(''):'<div class="empty">Nenhum grupo cadastrado.</div>';
 
   return`${mobHeader()}<div class="hd"><h1>Ajustes</h1></div>
-  <section style="margin-top:0">
-    <div class="sh"><h2>Instrumentos do ministério</h2><button class="btn sm" data-a="newInst">+ Novo instrumento</button></div>
+  ${secPersonalizacao()}
+  <section class="cfg-sec">
+    <div class="sh"><h2>🎸 Instrumentos do ministério</h2><button class="btn sm" data-a="newInst">+ Novo instrumento</button></div>
     <p class="mut" style="margin-bottom:10px">Cadastre os instrumentos disponíveis para vincular aos músicos.</p>
     ${insts}
   </section>
-  <section>
-    <div class="sh"><h2>Grupos cadastrados (Equipes padrão)</h2><button class="btn sm" data-a="newGrupo">+ Novo grupo</button></div>
+  <section class="cfg-sec">
+    <div class="sh"><h2>👥 Grupos cadastrados (Equipes padrão)</h2><button class="btn sm" data-a="newGrupo">+ Novo grupo</button></div>
     <p class="mut" style="margin-bottom:10px">Monte grupos pré-definidos para carregar rapidamente ao criar uma escala.</p>
     ${grupos}
   </section>
-  <section>
-    <div class="sh"><h2>Eventos cadastrados</h2><button class="btn sm" data-a="newTipo">+ Novo evento</button></div>
+  <section class="cfg-sec">
+    <div class="sh"><h2>📅 Eventos cadastrados</h2><button class="btn sm" data-a="newTipo">+ Novo evento</button></div>
     <p class="mut" style="margin-bottom:10px">Tipos de culto/evento com dia e horário padrão.</p>
     ${tipos}
   </section>
-  <section>
-    <div class="sh"><h2>Backup e restauração</h2></div>
+  <section class="cfg-sec">
+    <div class="sh"><h2>💾 Backup e restauração</h2></div>
     <div class="card">
       <p class="mut" style="margin-bottom:10px">Exporte uma cópia de segurança dos dados ou restaure de um arquivo.</p>
       <div class="row">
@@ -870,8 +954,8 @@ function vCfg(){
       </div>
     </div>
   </section>
-  <section>
-    <div class="sh"><h2>Ministério e acesso</h2></div>
+  <section class="cfg-sec">
+    <div class="sh"><h2>⛪ Ministério e acesso</h2></div>
     <div class="card"><form id="cf"><label>Nome do ministério<input name="nome" value="${esc(D.cfg.nome)}" required></label><p class="mut" style="margin-bottom:12px">O e-mail e a senha do administrador são gerenciados no painel do Supabase (Authentication → Users).</p><button class="btn">Salvar configurações</button></form></div>
   </section>`;
 }
@@ -1462,7 +1546,8 @@ const A={
   tab:async i=>{if(!await confirmLeaveEv())return;S.tab=i;S.ev=null;render()},
   back:async()=>{if(!await confirmLeaveEv())return;S.ev=null;render()},
   fEv:i=>{S.filterEv=i;render()},
-  theme:()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark'),
+  setCor:i=>{salvarAparencia({cor:i});toast('Tema aplicado')},
+  setModo:i=>salvarAparencia({modo:i}),
   auth:()=>S.admin?logout():login(),
   close:()=>$('#modal').close(),
   openEv:async i=>{if(!await confirmLeaveEv())return;S.tab='escalas';S.ev=i;startDraft();render()},
@@ -1538,7 +1623,13 @@ const A={
   importData:()=>$('#impFile').click(),
   editTom:i=>openTomForm(i),
   openTomRef:i=>showTomRef(i),
-  pdf:()=>makePdf(getEv())
+  pdf:()=>{
+    const e=getEv();if(!e)return;
+    pdfOpcoes('PDF da escala',`${e.nome} · ${dlong(e.data)} às ${e.hora||'--:--'}`,
+      modo=>{$('#modal').close();makePdf(e,modo)},
+      ()=>$('#modal').close());
+  },
+  ordemCulto:()=>openOrdemCulto()
 };
 
 /* Formulário de Integrantes */
@@ -1635,7 +1726,262 @@ document.addEventListener('input',e=>{
 document.addEventListener('submit',e=>{if(e.target.id==='cf'){e.preventDefault();const f=e.target.elements;D.cfg={nome:f.nome.value.trim()};save();render();toast('Configurações salvas')}});
 
 /* ===== PDF Otimizado para Celular ===== */
-function makePdf(e){
+
+/* ===== Ordem de culto =====
+   Linhas ficam em e.ordemCulto (array ordenado; a posição é o número da ordem).
+   Escalas antigas sem o campo continuam funcionando: tratado como lista vazia.
+   Somente o ADM cadastra/edita; membros apenas visualizam.
+   Alterações seguem o rascunho da escala (save() marca não salvo; Salvar grava). */
+const ordemLinhas=e=>Array.isArray(e.ordemCulto)?e.ordemCulto:(e.ordemCulto=[]);
+let ordemDraft=null; // {linhas:[...],obs:''} cópia de trabalho; só vale ao clicar em Salvar ordem
+const ordemSnapshot=()=>JSON.stringify(ordemDraft);
+let ordemBase='';
+const ordemDirty=()=>ordemDraft&&ordemSnapshot()!==ordemBase;
+function openOrdemCulto(manterRascunho){
+  const e=getEv();if(!e)return;
+  const A=S.admin;
+  if(!manterRascunho||!ordemDraft){
+    ordemDraft={linhas:JSON.parse(JSON.stringify(ordemLinhas(e))),obs:e.ordemCultoObs||''};
+    ordemBase=ordemSnapshot();
+  }
+  const linhas=ordemDraft.linhas;
+  const m=$('#modal');m.className='wide';
+  const rows=linhas.map((l,i)=>`<div class="ordem-item">
+    <span class="ordem-num">${i+1}</span>
+    <div class="ordem-info">
+      <div class="ordem-momento">${esc(l.momento||'—')}${l.conteudo?` <span class="sep">·</span> <span class="conteudo">${esc(l.conteudo)}</span>`:''}</div>
+      ${l.responsavel?`<div class="ordem-resp">👤 ${esc(l.responsavel)}</div>`:''}
+    </div>
+    ${A?`<div class="ordem-acoes">
+      <button class="ib" data-oc="up" data-i="${i}" title="Subir" ${i===0?'disabled':''}>↑</button>
+      <button class="ib" data-oc="down" data-i="${i}" title="Descer" ${i===linhas.length-1?'disabled':''}>↓</button>
+      <button class="ib" data-oc="edit" data-i="${i}" title="Editar">✏️</button>
+      <button class="ib dg" data-oc="del" data-i="${i}" title="Excluir">✕</button>
+    </div>`:''}
+  </div>`).join('');
+  m.innerHTML=`<div class="box">
+    <div class="cr" style="margin-bottom:4px"><h3 style="margin:0">📋 Ordem de culto</h3>
+    <button type="button" class="ib" data-oc="fechar" title="Fechar">✕</button></div>
+    <div class="mut" style="margin-bottom:12px">${esc(e.nome)} · ${dlong(e.data)} às ${esc(e.hora||'--:--')}</div>
+    ${linhas.length?`<div class="ordem-lista">${rows}</div>`
+    :`<div class="empty">${A?'Nenhuma linha na ordem de culto ainda. Adicione a primeira abaixo.':'A ordem de culto ainda não foi definida para esta escala.'}</div>`}
+    ${A?`<label style="display:block;margin-top:14px">Observações
+      <textarea id="ordem-obs" rows="3" placeholder="Ex.: momento ofertório durante a música Maranata...">${esc(ordemDraft.obs)}</textarea></label>`
+    :(ordemDraft.obs?`<div style="margin-top:14px"><b>Observações</b><div class="mut" style="white-space:pre-line;margin-top:4px">${esc(ordemDraft.obs)}</div></div>`:'')}
+    <div class="ordem-botoes">
+      ${A?`<button class="btn full" data-oc="add">+ Adicionar linha</button>
+      <button class="btn ghost" data-oc="addLouvor">🎵 Incluir louvor</button>`:''}
+      <button class="btn ghost${A?'':' full'}" data-oc="pdf">📄 Gerar PDF</button>
+      ${A&&ordemDirty()?'<button class="btn full" data-oc="salvarOrdem">💾 Salvar ordem</button>':''}
+    </div>
+    ${A?`<div class="mut" style="margin-top:10px;font-size:.82rem">${ordemDirty()
+      ?'● Há alterações não salvas na ordem de culto.'
+      :'Salvar a ordem aplica na escala; para gravar na nuvem, clique também em <b>Salvar</b> na tela da escala.'}</div>`:''}
+  </div>`;
+  m.querySelectorAll('[data-oc]').forEach(b=>b.onclick=()=>ordemAcao(b.dataset.oc,+b.dataset.i));
+  const obsEl=document.getElementById('ordem-obs');
+  if(obsEl)obsEl.oninput=()=>{ordemDraft.obs=obsEl.value;
+    const jaTem=m.querySelector('[data-oc="salvarOrdem"]');
+    if(ordemDirty()&&!jaTem)openOrdemCulto(true);};
+  m.oncancel=ev=>{ev.preventDefault();ordemFechar()};
+  if(!m.open)m.showModal();
+}
+async function ordemFechar(){
+  if(S.admin&&ordemDirty()){
+    const ok=await askConfirm('Há alterações não salvas na ordem de culto. Fechar e perder essas alterações?',{title:'Alterações não salvas',okText:'Fechar e perder',danger:true});
+    if(!ok){openOrdemCulto(true);return}
+  }
+  ordemDraft=null;$('#modal').close();render();
+}
+function ordemAcao(acao,i){
+  const e=getEv();if(!e)return;
+  if(acao==='fechar'){ordemFechar();return}
+  if(acao==='pdf'){ordemPdfOpcoes();return}
+  if(!S.admin)return;
+  const linhas=ordemDraft.linhas;
+  if(acao==='salvarOrdem'){
+    e.ordemCulto=JSON.parse(JSON.stringify(ordemDraft.linhas));
+    e.ordemCultoObs=ordemDraft.obs;
+    ordemBase=ordemSnapshot();
+    save();openOrdemCulto(true);
+    toast('Ordem de culto salva na escala. Clique em Salvar na escala para gravar na nuvem.');
+  }
+  else if(acao==='up'&&i>0){[linhas[i-1],linhas[i]]=[linhas[i],linhas[i-1]];openOrdemCulto(true)}
+  else if(acao==='down'&&i<linhas.length-1){[linhas[i+1],linhas[i]]=[linhas[i],linhas[i+1]];openOrdemCulto(true)}
+  else if(acao==='del'){linhas.splice(i,1);openOrdemCulto(true);toast('Linha removida (ainda não salvo)')}
+  else if(acao==='edit')ordemForm(i);
+  else if(acao==='add')ordemForm(null);
+  else if(acao==='addLouvor')ordemLouvorForm();
+}
+/* Insere/move a linha para a posição pedida e reajusta todas as outras */
+function ordemPosicionar(linhas,linha,posicao){
+  const atual=linhas.indexOf(linha);
+  if(atual>=0)linhas.splice(atual,1);
+  let p=parseInt(posicao,10);
+  if(isNaN(p)||p<1)p=linhas.length+1;
+  if(p>linhas.length+1)p=linhas.length+1;
+  linhas.splice(p-1,0,linha);
+}
+function ordemFormVoltar(){
+  const m=$('#modal');
+  const cancel=m.querySelector('[data-a="close"]');
+  if(cancel)cancel.onclick=ev=>{ev.stopPropagation();openOrdemCulto(true)};
+  m.oncancel=ev=>{ev.preventDefault();openOrdemCulto(true)};
+}
+function ordemForm(i){
+  const e=getEv();const linhas=ordemDraft.linhas;
+  const editando=i!=null&&linhas[i];
+  const v=editando?{...linhas[i],ordem:i+1}:{ordem:linhas.length+1,momento:'',conteudo:'',responsavel:''};
+  form(editando?'Editar linha da ordem de culto':'Nova linha da ordem de culto',[
+    {k:'ordem',l:'Ordem (posição; as outras se reajustam)',t:'number',r:1},
+    {k:'momento',l:'Momento',r:1,p:'Ex.: Prelúdio, Louvor, Palavra...'},
+    {k:'conteudo',l:'Música / Conteúdo',p:'Ex.: nome da música, leitura, instrumental...'},
+    {k:'responsavel',l:'Responsável',p:'Quem conduz (opcional)'}
+  ],v,o=>{
+    const linha=editando?linhas[i]:{id:uid()};
+    linha.momento=o.momento;linha.conteudo=o.conteudo;linha.responsavel=o.responsavel;
+    ordemPosicionar(linhas,linha,o.ordem);
+    openOrdemCulto(true);toast('Linha atualizada (clique em Salvar ordem)');
+    return false;
+  },editando?'Salvar linha':'Adicionar');
+  ordemFormVoltar();
+}
+function ordemLouvorForm(){
+  const e=getEv();const linhas=ordemDraft.linhas;
+  const jaIncluidas=new Set(linhas.map(l=>l.musicaRef).filter(Boolean));
+  const disponiveis=e.musicas.map((m,idx)=>({m,idx,atual:musicaDaEscala(m)}))
+    .filter(x=>!jaIncluidas.has(x.m.ref||('avulsa:'+x.idx)));
+  if(!e.musicas.length){toast('Esta escala ainda não tem músicas no repertório');return}
+  if(!disponiveis.length){toast('Todas as músicas da escala já estão na ordem de culto');return}
+  form('Incluir louvor da escala',[
+    {k:'musica',l:'Música (só as que ainda não entraram)',t:'select',
+     o:disponiveis.map(x=>[String(x.idx),x.atual.nome+(cantorName(x.m)?' — '+cantorName(x.m):'')])},
+    {k:'ordem',l:'Ordem (posição; as outras se reajustam)',t:'number',r:1},
+    {k:'momento',l:'Momento',r:1},
+    {k:'responsavel',l:'Responsável (opcional)'}
+  ],{ordem:linhas.length+1,momento:'Louvor',responsavel:cantorName(disponiveis[0].m)||''},o=>{
+    const x=disponiveis.find(d=>String(d.idx)===o.musica);
+    if(!x)return false;
+    const linha={id:uid(),momento:o.momento||'Louvor',conteudo:x.atual.nome,
+      responsavel:o.responsavel||cantorName(x.m)||'',musicaRef:x.m.ref||('avulsa:'+x.idx)};
+    ordemPosicionar(linhas,linha,o.ordem);
+    openOrdemCulto(true);toast('Louvor incluído (clique em Salvar ordem)');
+    return false;
+  },'Incluir');
+  ordemFormVoltar();
+  const selMus=$('#f').elements.musica;
+  if(selMus)selMus.onchange=()=>{
+    const x=disponiveis.find(d=>String(d.idx)===selMus.value);
+    if(x)$('#f').elements.responsavel.value=cantorName(x.m)||'';
+  };
+}
+
+
+
+const PDF_ICONS={
+  abrir:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  baixar:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>',
+  enviar:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>'
+};
+function pdfOpcoes(titulo,sub,aoEscolher,aoVoltar){
+  const m=$('#modal');m.className='';
+  const opt=(modo,t,d)=>`<button class="pdf-opt" data-modo="${modo}"><span class="ic">${PDF_ICONS[modo]}</span><span class="tt"><b>${t}</b><span>${d}</span></span><span class="chev">›</span></button>`;
+  m.innerHTML=`<div class="box"><h3 style="margin-bottom:4px">${esc(titulo)}</h3>
+    <div class="mut" style="margin-bottom:14px">${esc(sub)}</div>
+    <div class="pdf-opts">
+      ${opt('abrir','Abrir PDF','Visualizar agora, sem baixar')}
+      ${opt('baixar','Baixar PDF','Salvar o arquivo no aparelho')}
+      ${opt('enviar','Enviar / compartilhar','WhatsApp, e-mail e outros apps')}
+    </div>
+    <button class="btn ghost" data-voltar style="width:100%;justify-content:center;margin-top:10px">Voltar</button></div>`;
+  m.querySelectorAll('[data-modo]').forEach(b=>b.onclick=()=>aoEscolher(b.dataset.modo));
+  m.querySelector('[data-voltar]').onclick=()=>aoVoltar();
+  m.oncancel=ev=>{ev.preventDefault();aoVoltar()};
+  if(!m.open)m.showModal();
+}
+
+function ordemPdfOpcoes(){
+  const e=getEv();if(!e)return;
+  if(!ordemDraft.linhas.length){toast('A ordem de culto está vazia');return}
+  pdfOpcoes('PDF da ordem de culto',`${e.nome} · ${dlong(e.data)} às ${e.hora||'--:--'}`,
+    modo=>{makeOrdemPdf(e,modo);openOrdemCulto(true)},
+    ()=>openOrdemCulto(true));
+}
+function makeOrdemPdf(e,modo){
+  if(!window.jspdf)return toast('Biblioteca de PDF indisponível (verifique a internet)');
+  const W=135,H=240,M=10;
+  const d=new window.jspdf.jsPDF({unit:'mm',format:[W,H]});
+  let y=0;
+  const pg=h=>{if(y+h>H-12){d.addPage([W,H]);y=12}};
+  const dataBr=e.data?e.data.split('-').reverse().join('/'):'';
+  const titulo='Ordem de culto — '+e.nome;
+  const tituloLines=d.splitTextToSize(titulo,W-2*M);
+  const headH=18+(tituloLines.length*4.5);
+  d.setFillColor(91,71,224);d.rect(0,0,W,headH,'F');
+  d.setTextColor(225,222,255);d.setFont('helvetica','bold');d.setFontSize(8);
+  d.text(D.cfg.nome.toUpperCase(),M,7.5);
+  d.setTextColor(255);d.setFontSize(12.5);
+  d.text(tituloLines,M,13.5);
+  d.setFont('helvetica','normal');d.setFontSize(9);
+  d.text(`${dataBr} as ${e.hora||'--:--'}`,M,13.5+(tituloLines.length*4.5)+0.5);
+  y=headH+2.5;
+  const colX=[M+7,M+16,M+54,M+93];
+  pg(10);
+  d.setFillColor(91,71,224);d.roundedRect(M,y,W-2*M,7.5,1.2,1.2,'F');
+  d.setTextColor(255);d.setFont('helvetica','bold');d.setFontSize(7.5);
+  d.text('ORDEM',colX[0],y+5,{align:'center'});
+  d.text('MOMENTO',colX[1],y+5);
+  d.text('MÚSICA / CONTEÚDO',colX[2],y+5);
+  d.text('RESPONSÁVEL',colX[3],y+5);
+  y+=9.5;
+  ordemDraft.linhas.forEach((l,i)=>{
+    const mom=d.splitTextToSize(l.momento||'—',36);
+    const con=d.splitTextToSize(l.conteudo||'—',37);
+    const res=d.splitTextToSize(l.responsavel||'—',W-M-colX[3]-2);
+    const h=Math.max(mom.length,con.length,res.length)*4+3.5;
+    pg(h+2);
+    if(i%2===0){d.setFillColor(247,248,253);d.rect(M,y,W-2*M,h,'F')}
+    d.setTextColor(91,71,224);d.setFont('helvetica','bold');d.setFontSize(9.5);
+    d.text(String(i+1),colX[0],y+5,{align:'center'});
+    d.setTextColor(22,25,46);d.setFont('helvetica','bold');d.setFontSize(9);
+    d.text(mom,colX[1],y+5);
+    d.setFont('helvetica','normal');
+    d.text(con,colX[2],y+5);
+    d.text(res,colX[3],y+5);
+    y+=h;
+  });
+  y+=3;
+  if(ordemDraft.obs){
+    const obsLines=d.splitTextToSize(ordemDraft.obs,W-2*M-5);
+    const bh=obsLines.length*4.2+9;
+    pg(bh+4);
+    d.setFillColor(236,238,250);d.roundedRect(M,y,W-2*M,8,1.5,1.5,'F');
+    d.setTextColor(91,71,224);d.setFont('helvetica','bold');d.setFontSize(10.5);
+    d.text('OBSERVAÇÕES',M+3.5,y+5.5);y+=11;
+    d.setTextColor(22,25,46);d.setFont('helvetica','normal');d.setFontSize(9);
+    d.text(obsLines,M+2.5,y+3.8);
+    y+=bh;
+  }
+  const pages=d.getNumberOfPages();
+  for(let i=1;i<=pages;i++){
+    d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(7.5);d.setTextColor(145);
+    d.text(`${D.cfg.nome} • Pág. ${i}/${pages}`,W/2,H-5,{align:'center'});
+  }
+  const nome=`Ordem de culto - ${e.nome} - ${e.data}.pdf`,blob=d.output('blob'),f=new File([blob],nome,{type:'application/pdf'});
+  if(modo==='abrir'){
+    const url=URL.createObjectURL(blob);
+    const w=window.open(url,'_blank');
+    if(!w){const a=document.createElement('a');a.href=url;a.download=nome;a.click();toast('O navegador bloqueou abrir em nova aba; baixando o PDF')}
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }else if(modo==='baixar'){
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=nome;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }else if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:titulo}).catch(()=>d.save(nome));
+  else d.save(nome);
+}
+
+function makePdf(e,modo){
   if(!window.jspdf)return toast('Biblioteca de PDF indisponível (verifique a internet)');
   const W=135,H=240,M=10;
   const d=new window.jspdf.jsPDF({unit:'mm',format:[W,H]});
@@ -1829,14 +2175,26 @@ function makePdf(e){
     y+=bh+3;
   }
 
+
+
   const pages=d.getNumberOfPages();
   for(let i=1;i<=pages;i++){
     d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(7.5);d.setTextColor(145);
     d.text(`${D.cfg.nome} • Pág. ${i}/${pages}`,W/2,H-5,{align:'center'});
   }
 
-  const nome=`Escala - ${e.nome} - ${e.data}.pdf`,f=new File([d.output('blob')],nome,{type:'application/pdf'});
-  if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:e.nome}).catch(()=>d.save(nome));else d.save(nome);
+  const nome=`Escala - ${e.nome} - ${e.data}.pdf`,blob=d.output('blob'),f=new File([blob],nome,{type:'application/pdf'});
+  if(modo==='abrir'){
+    const url=URL.createObjectURL(blob);
+    const w=window.open(url,'_blank');
+    if(!w){const a=document.createElement('a');a.href=url;a.download=nome;a.click();toast('O navegador bloqueou abrir em nova aba; baixando o PDF')}
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }else if(modo==='baixar'){
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=nome;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }else if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:e.nome}).catch(()=>d.save(nome));
+  else d.save(nome);
 }
 render();
 initCloud();
