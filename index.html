@@ -341,7 +341,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block;ba
 .pdf-opts{display:flex;flex-direction:column;gap:8px}
 .pdf-opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit}
 .pdf-opt:active{transform:scale(.99)}
-.pdf-opt .ic{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:rgba(91,71,224,.12);color:var(--ac,#5b47e0);display:flex;align-items:center;justify-content:center}
+.pdf-opt .ic{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--ac-soft);color:var(--ac);display:flex;align-items:center;justify-content:center}
 .pdf-opt .tt{flex:1;min-width:0}
 .pdf-opt .tt b{display:block;line-height:1.25}
 .pdf-opt .tt span{display:block;color:var(--mut);font-size:.82rem;line-height:1.3}
@@ -1935,7 +1935,11 @@ function ordemPdfOpcoes(){
     modo=>{makeOrdemPdf(e,modo);openOrdemCulto(true)},
     ()=>openOrdemCulto(true));
 }
+const pdfCores=()=>document.documentElement.dataset.cor==='lilas'
+  ?{ac:[91,71,224],acClaro:[225,222,255],acFundo:[236,238,250]}
+  :{ac:[31,111,74],acClaro:[214,236,222],acFundo:[227,237,226]};
 function makeOrdemPdf(e,modo){
+  const PC=pdfCores();
   if(!window.jspdf)return toast('Biblioteca de PDF indisponível (verifique a internet)');
   const W=135,H=240,M=10;
   const d=new window.jspdf.jsPDF({unit:'mm',format:[W,H]});
@@ -1945,8 +1949,8 @@ function makeOrdemPdf(e,modo){
   const titulo='Ordem de culto — '+e.nome;
   const tituloLines=d.splitTextToSize(titulo,W-2*M);
   const headH=18+(tituloLines.length*4.5);
-  d.setFillColor(91,71,224);d.rect(0,0,W,headH,'F');
-  d.setTextColor(225,222,255);d.setFont('helvetica','bold');d.setFontSize(8);
+  d.setFillColor(...PC.ac);d.rect(0,0,W,headH,'F');
+  d.setTextColor(...PC.acClaro);d.setFont('helvetica','bold');d.setFontSize(8);
   d.text(D.cfg.nome.toUpperCase(),M,7.5);
   d.setTextColor(255);d.setFontSize(12.5);
   d.text(tituloLines,M,13.5);
@@ -1955,7 +1959,7 @@ function makeOrdemPdf(e,modo){
   y=headH+2.5;
   const colX=[M+7,M+16,M+54,M+93];
   pg(10);
-  d.setFillColor(91,71,224);d.roundedRect(M,y,W-2*M,7.5,1.2,1.2,'F');
+  d.setFillColor(...PC.ac);d.roundedRect(M,y,W-2*M,7.5,1.2,1.2,'F');
   d.setTextColor(255);d.setFont('helvetica','bold');d.setFontSize(7.5);
   d.text('ORDEM',colX[0],y+5,{align:'center'});
   d.text('MOMENTO',colX[1],y+5);
@@ -1969,7 +1973,7 @@ function makeOrdemPdf(e,modo){
     const h=Math.max(mom.length,con.length,res.length)*4+3.5;
     pg(h+2);
     if(i%2===0){d.setFillColor(247,248,253);d.rect(M,y,W-2*M,h,'F')}
-    d.setTextColor(91,71,224);d.setFont('helvetica','bold');d.setFontSize(9.5);
+    d.setTextColor(...PC.ac);d.setFont('helvetica','bold');d.setFontSize(9.5);
     d.text(String(i+1),colX[0],y+5,{align:'center'});
     d.setTextColor(22,25,46);d.setFont('helvetica','bold');d.setFontSize(9);
     d.text(mom,colX[1],y+5);
@@ -1983,8 +1987,8 @@ function makeOrdemPdf(e,modo){
     const obsLines=d.splitTextToSize(ordemDraft.obs,W-2*M-5);
     const bh=obsLines.length*4.2+9;
     pg(bh+4);
-    d.setFillColor(236,238,250);d.roundedRect(M,y,W-2*M,8,1.5,1.5,'F');
-    d.setTextColor(91,71,224);d.setFont('helvetica','bold');d.setFontSize(10.5);
+    d.setFillColor(...PC.acFundo);d.roundedRect(M,y,W-2*M,8,1.5,1.5,'F');
+    d.setTextColor(...PC.ac);d.setFont('helvetica','bold');d.setFontSize(10.5);
     d.text('OBSERVAÇÕES',M+3.5,y+5.5);y+=11;
     d.setTextColor(22,25,46);d.setFont('helvetica','normal');d.setFontSize(9);
     d.text(obsLines,M+2.5,y+3.8);
@@ -2010,6 +2014,7 @@ function makeOrdemPdf(e,modo){
 }
 
 function makePdf(e,modo){
+  const PC=pdfCores();
   if(!window.jspdf)return toast('Biblioteca de PDF indisponível (verifique a internet)');
   const W=135,H=240,M=10;
   const d=new window.jspdf.jsPDF({unit:'mm',format:[W,H]});
@@ -2021,10 +2026,10 @@ function makePdf(e,modo){
   const nomeEvLines = d.splitTextToSize(e.nome, W - 2 * M);
   const headH = 18 + (nomeEvLines.length * 4.5);
 
-  d.setFillColor(91, 71, 224);
+  d.setFillColor(...PC.ac);
   d.rect(0, 0, W, headH, 'F');
 
-  d.setTextColor(225, 222, 255);
+  d.setTextColor(...PC.acClaro);
   d.setFont('helvetica', 'bold');
   d.setFontSize(8);
   d.text(D.cfg.nome.toUpperCase(), M, 7.5);
@@ -2043,8 +2048,8 @@ function makePdf(e,modo){
 
   const sec=t=>{
     y += 0.5; pg(14);
-    d.setFillColor(236,238,250);d.roundedRect(M,y,W-2*M,8,1.5,1.5,'F');
-    d.setTextColor(91,71,224);d.setFont('helvetica','bold');d.setFontSize(10.5);
+    d.setFillColor(...PC.acFundo);d.roundedRect(M,y,W-2*M,8,1.5,1.5,'F');
+    d.setTextColor(...PC.ac);d.setFont('helvetica','bold');d.setFontSize(10.5);
     d.text(t,M+3.5,y+5.5);
     y+=11;
   };
@@ -2082,7 +2087,7 @@ function makePdf(e,modo){
       d.setFillColor(252,252,255);d.setDrawColor(225,228,244);d.setLineWidth(0.3);
       d.roundedRect(M,y,W-2*M,h,2,2,'FD');
 
-      d.setFillColor(91,71,224);d.roundedRect(M+2.5,y+3,6.5,6.5,1.5,1.5,'F');
+      d.setFillColor(...PC.ac);d.roundedRect(M+2.5,y+3,6.5,6.5,1.5,1.5,'F');
       d.setTextColor(255);d.setFont('helvetica','bold');d.setFontSize(9);
       d.text(String(i+1),M+5.75,y+7.4,{align:'center'});
 
@@ -2107,7 +2112,7 @@ function makePdf(e,modo){
 
       if(cantPdf){
         curY+=4.5;
-        d.setTextColor(91,71,224);d.setFont('helvetica','bold');d.setFontSize(8.5);
+        d.setTextColor(...PC.ac);d.setFont('helvetica','bold');d.setFontSize(8.5);
         d.text(d.splitTextToSize('Cantor(a): '+cantPdf,refPdf?Math.min(textMaxW,55):textMaxW)[0],M+11,curY);
       }
 
@@ -2156,7 +2161,7 @@ function makePdf(e,modo){
 
   const renderGroup=(titulo,lista,showInst)=>{
     pg(16);
-    d.setTextColor(91,71,224);d.setFont('helvetica','bold');d.setFontSize(9.5);
+    d.setTextColor(...PC.ac);d.setFont('helvetica','bold');d.setFontSize(9.5);
     d.text(`${titulo} (${lista.length})`,M+1,y+4);
     d.setDrawColor(223,226,242);d.setLineWidth(0.4);d.line(M,y+5.5,W-M,y+5.5);
     y+=8;
@@ -2176,7 +2181,7 @@ function makePdf(e,modo){
         const inst=(s.inst&&s.inst.length)?s.inst.join(', '):'Instrumento não definido';
         const nomeW=d.getTextWidth(s.nome);
         d.text(s.nome,M+2.5,y+5.2);
-        d.setTextColor(91,71,224);d.setFont('helvetica','normal');d.setFontSize(9.5);
+        d.setTextColor(...PC.ac);d.setFont('helvetica','normal');d.setFontSize(9.5);
         d.text(` — ${inst}`,M+2.5+nomeW,y+5.2);
       }else{
         d.text(s.nome,M+2.5,y+5.2);
